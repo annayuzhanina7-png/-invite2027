@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Приглашение на Шабаш Puig</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;display:flex;justify-content:center;align-items:center;background:radial-gradient(circle at center,#1a1025 0%,#06040a 100%);font-family:Georgia,'Times New Roman',serif;color:#f3e5ab;overflow:hidden;padding:16px}
+canvas{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.scene{width:100%;max-width:350px;height:540px;perspective:1200px;z-index:1}
+.card{width:100%;height:100%;position:relative;transition:transform .9s cubic-bezier(.4,.2,.2,1);transform-style:preserve-3d;cursor:pointer}
+.card.flip{transform:rotateY(180deg)}
+.face{position:absolute;width:100%;height:100%;backface-visibility:hidden;border-radius:18px;background:linear-gradient(145deg,#120c1c,#08050d);border:2px solid #d4af37;box-shadow:0 0 35px rgba(212,175,55,.25),inset 0 0 25px rgba(0,0,0,.9);padding:16px;display:flex;flex-direction:column;justify-content:space-between;align-items:center;text-align:center}
+.inner{width:100%;height:100%;border:1px solid rgba(212,175,55,.45);border-radius:12px;padding:18px 14px;display:flex;flex-direction:column;justify-content:space-between;align-items:center;position:relative}
+.back{transform:rotateY(180deg);cursor:default}
+.moon{font-size:2rem;color:#f5d061;text-shadow:0 0 15px rgba(245,208,97,.7);margin-top:8px}
+.emblem{width:130px;height:130px;border-radius:50%;border:1px solid rgba(212,175,55,.5);display:flex;flex-direction:column;justify-content:center;align-items:center;box-shadow:0 0 25px rgba(212,175,55,.15),inset 0 0 15px rgba(212,175,55,.15);margin:10px 0}
+.emblem span{font-size:2.6rem;line-height:1}
+.title-front{font-size:1.15rem;letter-spacing:2px;text-transform:uppercase;color:#f5d061;line-height:1.35;text-shadow:0 2px 10px rgba(0,0,0,.8)}
+.sub-front{font-size:.82rem;color:#c4b5fd;font-style:italic;letter-spacing:1px}
+.tap{font-size:.78rem;text-transform:uppercase;letter-spacing:1.5px;color:#d4af37;border-top:1px solid rgba(212,175,55,.3);border-bottom:1px solid rgba(212,175,55,.3);padding:6px 14px;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:.6}50%{opacity:1}}
+.h-back{font-size:.95rem;letter-spacing:1.5px;text-transform:uppercase;color:#f5d061;border-bottom:1px solid rgba(212,175,55,.35);padding-bottom:8px;width:100%}
+.txt{font-size:.86rem;line-height:1.45;color:#ede9fe;margin:8px 0}
+.info{background:rgba(212,175,55,.08);border:1px solid rgba(212,175,55,.3);border-radius:10px;padding:10px;width:100%;font-size:.83rem;line-height:1.5;color:#fef08a}
+.dress{font-size:.78rem;color:#d8b4fe;font-style:italic;margin:6px 0}
+.btn{width:100%;padding:12px;border-radius:25px;border:1px solid #f5d061;background:linear-gradient(90deg,#b48811,#ebd197,#b48811);color:#140c00;font-family:inherit;font-weight:700;font-size:.9rem;letter-spacing:.5px;cursor:pointer;box-shadow:0 4px 15px rgba(212,175,55,.35);transition:transform .2s}
+.btn:active{transform:scale(.97)}
+.btn.ok{background:linear-gradient(90deg,#4c1d95,#7e22ce);color:#f5d061;border-color:#c084fc}
+</style>
+</head>
+<body>
+<canvas id="sparks"></canvas>
+<div class="scene">
+  <div class="card" id="card" onclick="flipCard()">
+    <!-- РУБАШКА КАРТЫ ТАРО -->
+    <div class="face front">
+      <div class="inner">
+        <div class="moon">☾ ✦ ☽</div>
+        <div>
+          <div class="sub-front">Тайное послание Высшего Ковена</div>
+          <div class="title-front" style="margin-top:8px">Орден Золотого<br>Флакона Puig</div>
+        </div>
+        <div class="emblem">
+          <span>🏺</span>
+          <small style="font-size:.65rem;letter-spacing:2px;color:#d4af37;margin-top:4px">ARCANUM 2026</small>
+        </div>
+        <div class="sub-front">Северный Ковен • Санкт-Петербург</div>
+        <div class="tap">Коснись карты, чтобы открыть</div>
+      </div>
+    </div>
+    <!-- ОБОРОТ С ПРИГЛАШЕНИЕМ -->
+    <div class="face back" onclick="event.stopPropagation()">
+      <div class="inner">
+        <div class="h-back">Новогодний Шабаш Ковена</div>
+        <div class="txt">Девочки, мётлы на парковку, тестеры оставляем в магазинах! Звёзды сошлись — пришло время обмыть наши рекорды 2026 года, разделить золотую казну и заглянуть в Оракул 2027.</div>
+        <div class="info">
+          🕯 <b>Когда:</b> 10 декабря • Сбор в 18:00<br>
+          🏰 <b>Где:</b> Бар «Молот ведьм»<br>
+          <span style="font-size:.76rem;color:#e9d5ff">(Санкт-Петербург, ул. Разъезжая, 43)</span>
+        </div>
+        <div class="dress"><b>Dress-code:</b> Black & Gold Velvet — чёрный бархат, кружево, золото и твой лучший шлейф ✨</div>
+        <button class="btn" id="rsvpBtn" onclick="confirmGo()">Я буду на Шабаше! 🥂</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+let flipped=false;
+function flipCard(){
+  if(!flipped){
+    document.getElementById('card').classList.add('flip');
+    flipped=true;
+  }
+}
+function confirmGo(){
+  const b=document.getElementById('rsvpBtn');
+  b.classList.add('ok');
+  b.innerHTML='✦ Магия принята! Ждём в Ковене ✦';
+  for(let i=0;i<35;i++) sparks.push(new Spark(true));
+}
+const c=document.getElementById('sparks'),ctx=c.getContext('2d');
+let w,h,sparks=[];
+function resize(){w=c.width=window.innerWidth;h=c.height=window.innerHeight}
+window.onresize=resize;resize();
+class Spark{
+  constructor(burst){
+    this.x=burst?w/2+(Math.random()-.5)*120:Math.random()*w;
+    this.y=burst?h/2+(Math.random()-.5)*120:h+10;
+    this.r=Math.random()*2.2+0.8;
+    this.vx=(Math.random()-.5)*(burst?6:0.7);
+    this.vy=burst?(Math.random()-.5)*6:-(Math.random()*1.2+0.4);
+    this.a=1;
+    this.decay=burst?0.02:0.004;
+  }
+  update(){this.x+=this.vx;this.y+=this.vy;this.a-=this.decay}
+  draw(){
+    ctx.beginPath();ctx.arc(this.x,this.y,this.r,0,Math.PI*2);
+    ctx.fillStyle=`rgba(245,208,97,${Math.max(0,this.a)})`;
+    ctx.shadowBlur=8;ctx.shadowColor='#f5d061';ctx.fill();
+  }
+}
+for(let i=0;i<45;i++) sparks.push(new Spark(false));
+function anim(){
+  ctx.clearRect(0,0,w,h);
+  if(sparks.length<55 && Math.random()<0.3) sparks.push(new Spark(false));
+  sparks.forEach((s,i)=>{s.update();s.draw();if(s.a<=0)sparks.splice(i,1)});
+  requestAnimationFrame(anim);
+}
+anim();
+</script>
+</body>
+</html>

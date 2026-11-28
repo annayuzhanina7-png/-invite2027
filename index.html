@@ -9,93 +9,94 @@
 *{box-sizing:border-box;margin:0;padding:0}
 body{min-height:100vh;display:flex;justify-content:center;align-items:center;background:radial-gradient(circle at 20% 20%,#240b18 0%,#071411 45%,#050408 100%);font-family:'Montserrat',sans-serif;color:#f5ebd6;padding:16px;overflow-x:hidden}
 canvas{position:fixed;inset:0;pointer-events:none;z-index:0}
-.scene{width:100%;max-width:380px;min-height:640px;perspective:1400px;z-index:1;margin:auto}
-.card{width:100%;min-height:640px;position:relative;transition:transform 1s cubic-bezier(.34,.15,.2,1);transform-style:preserve-3d;cursor:pointer}
-.card.flip{transform:rotateY(180deg)}
-.face{position:absolute;inset:0;backface-visibility:hidden;border-radius:22px;background:linear-gradient(160deg,rgba(26,10,19,.96) 0%,rgba(9,20,17,.98) 55%,rgba(8,6,12,.99) 100%);border:1.5px solid rgba(212,175,55,.65);box-shadow:0 20px 50px rgba(0,0,0,.85),0 0 30px rgba(212,175,55,.15),inset 0 0 40px rgba(0,0,0,.8);padding:14px;display:flex;flex-direction:column}
-.frame{flex:1;border:1px solid rgba(212,175,55,.35);border-radius:16px;padding:22px 18px;display:flex;flex-direction:column;justify-content:space-between;align-items:center;text-align:center;position:relative;overflow:hidden}
+.scene{width:100%;max-width:380px;z-index:1;margin:auto}
+.card{width:100%;min-height:620px;border-radius:22px;background:linear-gradient(160deg,rgba(26,10,19,.97) 0%,rgba(9,20,17,.99) 55%,rgba(8,6,12,1) 100%);border:1.5px solid rgba(212,175,55,.65);box-shadow:0 20px 50px rgba(0,0,0,.85),0 0 30px rgba(212,175,55,.15),inset 0 0 40px rgba(0,0,0,.8);padding:14px;display:flex;flex-direction:column;position:relative}
+.frame{flex:1;border:1px solid rgba(212,175,55,.35);border-radius:16px;padding:22px 18px;display:flex;flex-direction:column;justify-content:space-between;align-items:center;text-align:center;position:relative;transition:opacity .6s ease,transform .6s ease}
 .frame::before{content:'';position:absolute;inset:6px;border:1px solid rgba(212,175,55,.15);border-radius:12px;pointer-events:none}
-.back{transform:rotateY(180deg);cursor:default;position:relative}
+.hidden{display:none!important}
 .serif{font-family:'Cormorant Garamond',Georgia,serif}
 .top-tag{font-size:.68rem;letter-spacing:3px;text-transform:uppercase;color:#d4af37;opacity:.9}
-.main-title{font-size:1.55rem;font-weight:700;line-height:1.2;color:#f7dfa0;text-transform:uppercase;letter-spacing:1.5px;margin:8px 0 4px;text-shadow:0 2px 12px rgba(212,175,55,.35)}
+.main-title{font-size:1.6rem;font-weight:700;line-height:1.18;color:#f7dfa0;text-transform:uppercase;letter-spacing:1.5px;margin:8px 0 4px;text-shadow:0 2px 12px rgba(212,175,55,.35)}
 .sub-title{font-size:.95rem;font-style:italic;color:#cbb89d;letter-spacing:.5px}
-.bottle-wrap{position:relative;width:190px;height:220px;display:flex;justify-content:center;align-items:center;margin:6px 0}
-.glow{position:absolute;width:150px;height:150px;border-radius:50%;background:radial-gradient(circle,rgba(212,175,55,.28) 0%,rgba(16,80,65,.2) 50%,transparent 75%);filter:blur(10px);animation:breathe 4s infinite ease-in-out}
-@keyframes breathe{0%,100%{transform:scale(.95);opacity:.75}50%{transform:scale(1.1);opacity:1}}
-.bottle-img{position:relative;z-index:2;max-width:175px;max-height:205px;object-fit:contain;border-radius:14px;filter:drop-shadow(0 10px 20px rgba(0,0,0,.9)) contrast(1.06);background:radial-gradient(circle,rgba(255,255,255,.92) 45%,rgba(212,175,55,.15) 75%,transparent 100%);padding:6px}
-.tap-hint{font-size:.72rem;letter-spacing:2px;text-transform:uppercase;color:#f7dfa0;padding:9px 18px;border:1px solid rgba(212,175,55,.45);border-radius:30px;background:rgba(212,175,55,.07);animation:pulse 2.2s infinite}
-@keyframes pulse{0%,100%{box-shadow:0 0 0 rgba(212,175,55,0)}50%{box-shadow:0 0 18px rgba(212,175,55,.35)}}
-.b-head{font-size:1.15rem;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:#f7dfa0;border-bottom:1px solid rgba(212,175,55,.3);padding-bottom:8px;width:100%}
-.b-lead{font-size:.8rem;line-height:1.45;color:#e6dcc8;margin:8px 0;font-weight:300}
-.details{width:100%;background:linear-gradient(90deg,rgba(45,14,28,.6),rgba(13,38,31,.6));border:1px solid rgba(212,175,55,.35);border-radius:12px;padding:10px 12px;text-align:left;font-size:.76rem;line-height:1.55;color:#f7e7be}
+.medallion{position:relative;width:195px;height:195px;border-radius:50%;background:#ffffff;border:2px solid #d4af37;box-shadow:0 0 30px rgba(212,175,55,.35),inset 0 0 18px rgba(0,0,0,.25);display:flex;justify-content:center;align-items:center;overflow:hidden;margin:10px 0;animation:breathe 4s infinite ease-in-out}
+@keyframes breathe{0%,100%{box-shadow:0 0 22px rgba(212,175,55,.25)}50%{box-shadow:0 0 38px rgba(212,175,55,.55)}}
+.bottle-img{width:84%;height:84%;object-fit:contain}
+.tap-hint{font-size:.72rem;letter-spacing:2px;text-transform:uppercase;color:#f7dfa0;padding:10px 20px;border:1px solid rgba(212,175,55,.55);border-radius:30px;background:rgba(212,175,55,.1);cursor:pointer;animation:pulse 2.2s infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.03)}}
+.b-head{font-size:1.2rem;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:#f7dfa0;border-bottom:1px solid rgba(212,175,55,.3);padding-bottom:8px;width:100%}
+.b-lead{font-size:.82rem;line-height:1.45;color:#e6dcc8;margin:10px 0;font-weight:300}
+.details{width:100%;background:linear-gradient(90deg,rgba(45,14,28,.65),rgba(13,38,31,.65));border:1px solid rgba(212,175,55,.35);border-radius:12px;padding:11px 13px;text-align:left;font-size:.78rem;line-height:1.55;color:#f7e7be}
 .details b{color:#f7dfa0;font-weight:600}
-.prog{width:100%;text-align:left;margin:8px 0}
-.prog-t{font-size:.72rem;text-transform:uppercase;letter-spacing:1.5px;color:#d4af37;margin-bottom:5px;font-weight:600}
-.prog ul{list-style:none;font-size:.75rem;line-height:1.45;color:#dfd5c5}
-.prog li{padding-left:14px;position:relative;margin-bottom:3px}
+.prog{width:100%;text-align:left;margin:10px 0}
+.prog-t{font-size:.72rem;text-transform:uppercase;letter-spacing:1.5px;color:#d4af37;margin-bottom:6px;font-weight:600}
+.prog ul{list-style:none;font-size:.77rem;line-height:1.45;color:#dfd5c5}
+.prog li{padding-left:14px;position:relative;margin-bottom:4px}
 .prog li::before{content:'✦';position:absolute;left:0;color:#d4af37;font-size:.65rem}
-.dress-box{font-size:.73rem;line-height:1.4;color:#d8c3a5;font-style:italic;background:rgba(0,0,0,.35);padding:8px 10px;border-radius:10px;border-left:2px solid #d4af37;text-align:left;width:100%}
-.must{font-size:.75rem;font-weight:600;color:#f7dfa0;margin:7px 0;letter-spacing:.3px}
-.btn{width:100%;padding:12px;border-radius:30px;border:1px solid #f7dfa0;background:linear-gradient(90deg,#9c7316,#f3d583,#9c7316);color:#140c02;font-family:'Montserrat',sans-serif;font-weight:600;font-size:.82rem;letter-spacing:1px;text-transform:uppercase;cursor:pointer;box-shadow:0 6px 20px rgba(212,175,55,.3)}
+.dress-box{font-size:.74rem;line-height:1.42;color:#d8c3a5;font-style:italic;background:rgba(0,0,0,.35);padding:9px 11px;border-radius:10px;border-left:2px solid #d4af37;text-align:left;width:100%}
+.must{font-size:.77rem;font-weight:600;color:#f7dfa0;margin:9px 0;letter-spacing:.3px}
+.btn{width:100%;padding:13px;border-radius:30px;border:1px solid #f7dfa0;background:linear-gradient(90deg,#9c7316,#f3d583,#9c7316);color:#140c02;font-family:'Montserrat',sans-serif;font-weight:600;font-size:.82rem;letter-spacing:1px;text-transform:uppercase;cursor:pointer;box-shadow:0 6px 20px rgba(212,175,55,.3)}
 .btn.ok{background:linear-gradient(90deg,#134e4a,#065f46);color:#f7dfa0;border-color:#34d399}
 </style>
 </head>
 <body>
 <canvas id="sparks"></canvas>
 <div class="scene">
-  <div class="card" id="card" onclick="flipCard()">
-    <!-- ЛИЦЕВАЯ СТОРОНА С ФЛАКОНОМ -->
-    <div class="face front">
-      <div class="frame">
-        <div class="top-tag">✦ Тайное послание Высшего Ковена Puig СПб ✦</div>
-        <div>
-          <div class="serif main-title">Орден Золотого<br>Флакона</div>
-          <div class="serif sub-title">Новогодний Шабаш • Северный Ковен</div>
-        </div>
-        <div class="bottle-wrap">
-          <div class="glow"></div>
-          <img src="IMG_8604.jpeg" alt="Магический флакон Ковена" class="bottle-img">
-        </div>
-        <div style="font-size:.78rem;color:#d6c7b2;line-height:1.4;max-width:270px">
-          Звёзды сошлись, а хрустальный шар уже предсказал главный сбор года…
-        </div>
-        <div class="tap-hint">Коснись, чтобы вскрыть печать</div>
+  <div class="card">
+    <!-- ЭКРАН 1: ЛИЦЕВАЯ СТОРОНА С ФЛАКОНОМ -->
+    <div class="frame" id="frontSide" onclick="openInvite()" style="cursor:pointer">
+      <div class="top-tag">✦ Тайное послание Высшего Ковена Puig СПб ✦</div>
+      <div>
+        <div class="serif main-title">Орден Золотого<br>Флакона</div>
+        <div class="serif sub-title">Новогодний Шабаш • Северный Ковен</div>
       </div>
+      <div class="medallion">
+        <img src="IMG_8604.jpeg" alt="Магический флакон Ковена" class="bottle-img">
+      </div>
+      <div style="font-size:.8rem;color:#d6c7b2;line-height:1.45;max-width:270px">
+        Звёзды сошлись, а хрустальный шар уже предсказал главный сбор года…
+      </div>
+      <div class="tap-hint">Коснись, чтобы вскрыть печать</div>
     </div>
 
-    <!-- ОБОРОТ С ПОЛНОЙ ПРОГРАММОЙ -->
-    <div class="face back" onclick="event.stopPropagation()">
-      <div class="frame">
-        <div class="serif b-head">Новогодний Шабаш Ковена</div>
-        <div class="b-lead">Приглашаем тебя на вечер, где магия высоких продаж встречается с настоящим волшебством.</div>
-        <div class="details">
-          🕯 <b>Когда:</b> 10 декабря, сбор в 18:00<br>
-          🏰 <b>Где:</b> Бар «Молот ведьм», СПб<br>
-          <span style="color:#d6c7b2;font-size:.71rem">(ул. Разъезжая, 43 / м. Лиговский пр.)</span>
-        </div>
-        <div class="prog">
-          <div class="prog-t">В программе тайного вечера:</div>
-          <ul>
-            <li>Магическая битва кланов за золото Ковена;</li>
-            <li>Торжественное посвящение в высшие титулы Ордена;</li>
-            <li>Портал в будущее: личное пророчество на 2027 год от Оракула Северного Ковена;</li>
-            <li>Эликсиры, тосты, фото и танцы!</li>
-          </ul>
-        </div>
-        <div class="dress-box">
-          🖤 <b>Дресс-код: Dark Magic & Luxury</b> — чёрный, глубокий винный, изумрудный, бархат, кружево и золотые акценты, достойные Верховного Ковена.
-        </div>
-        <div class="must">Явка обязательна — без твоей магии круг не замкнётся! 🥂🔮</div>
-        <button class="btn" id="rsvpBtn" onclick="confirmGo()">Принять приглашение ✦</button>
+    <!-- ЭКРАН 2: ТЕКСТ ПРИГЛАШЕНИЯ -->
+    <div class="frame hidden" id="backSide">
+      <div class="serif b-head">Новогодний Шабаш Ковена</div>
+      <div class="b-lead">Приглашаем тебя на вечер, где магия высоких продаж встречается с настоящим волшебством.</div>
+      <div class="details">
+        🕯 <b>Когда:</b> 10 декабря, сбор в 18:00<br>
+        🏰 <b>Где:</b> Бар «Молот ведьм», СПб<br>
+        <span style="color:#d6c7b2;font-size:.72rem">(ул. Разъезжая, 43 / м. Лиговский пр.)</span>
       </div>
+      <div class="prog">
+        <div class="prog-t">В программе тайного вечера:</div>
+        <ul>
+          <li>Магическая битва кланов за золото Ковена;</li>
+          <li>Торжественное посвящение в высшие титулы Ордена;</li>
+          <li>Портал в будущее: личное пророчество на 2027 год от Оракула Северного Ковена;</li>
+          <li>Эликсиры, тосты, фото и танцы!</li>
+        </ul>
+      </div>
+      <div class="dress-box">
+        🖤 <b>Дресс-код: Dark Magic & Luxury</b> — чёрный, глубокий винный, изумрудный, бархат, кружево и золотые акценты, достойные Верховного Ковена.
+      </div>
+      <div class="must">Явка обязательна — без твоей магии круг не замкнётся! 🥂🔮</div>
+      <button class="btn" id="rsvpBtn" onclick="confirmGo()">Принять приглашение ✦</button>
     </div>
   </div>
 </div>
 
 <script>
-let flipped=false;
-function flipCard(){if(!flipped){document.getElementById('card').classList.add('flip');flipped=true}}
+function openInvite(){
+  const f=document.getElementById('frontSide');
+  const b=document.getElementById('backSide');
+  f.style.opacity='0';
+  f.style.transform='scale(0.95)';
+  setTimeout(()=>{
+    f.classList.add('hidden');
+    b.classList.remove('hidden');
+    for(let i=0;i<25;i++) sparks.push(new Spark(true));
+  },300);
+}
 function confirmGo(){
   const b=document.getElementById('rsvpBtn');
   b.classList.add('ok');

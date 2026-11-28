@@ -13,7 +13,13 @@ canvas{position:fixed;inset:0;pointer-events:none;z-index:0}
 .card{width:100%;min-height:660px;border-radius:22px;background:linear-gradient(160deg,rgba(26,10,19,.97) 0%,rgba(9,20,17,.99) 55%,rgba(8,6,12,1) 100%);border:1.5px solid rgba(212,175,55,.75);box-shadow:0 20px 55px rgba(0,0,0,.92),0 0 38px rgba(212,175,55,.25);padding:14px;display:flex;flex-direction:column;position:relative}
 .frame{flex:1;border:1px solid rgba(212,175,55,.45);border-radius:16px;padding:24px 18px;display:flex;flex-direction:column;justify-content:space-between;align-items:center;text-align:center;position:relative;transition:opacity .5s ease,transform .5s ease;overflow:hidden}
 .frame::before{content:'';position:absolute;inset:6px;border:1px solid rgba(212,175,55,.25);border-radius:12px;pointer-events:none;z-index:2}
-.front-cover{background:linear-gradient(180deg,rgba(10,6,12,.82) 0%,rgba(10,6,12,.15) 36%,rgba(10,6,12,.15) 64%,rgba(10,6,12,.9) 100%),url('IMG_8614.jpeg') center/cover no-repeat;cursor:pointer}
+/* ОБЛОЖКА С ЗОЛОТЫМ ХРУСТАЛЬНЫМ ШАРОМ */
+.front-cover{background:linear-gradient(180deg,rgba(10,6,12,.82) 0%,rgba(10,6,12,.12) 36%,rgba(10,6,12,.12) 64%,rgba(10,6,12,.9) 100%),url('IMG_8614.jpeg') center/cover no-repeat;cursor:pointer}
+/* ЭФФЕКТ ЖИВОГО СИЯНИЯ И БЛИКА НА ШАРЕ */
+.orb-magic{position:absolute;top:49%;left:50%;transform:translate(-50%,-50%);width:158px;height:158px;border-radius:50%;pointer-events:none;z-index:2;overflow:hidden;box-shadow:0 0 35px rgba(255,224,130,.35),inset 0 0 25px rgba(255,235,160,.4);animation:orbPulse 3.2s infinite ease-in-out}
+.orb-magic::after{content:'';position:absolute;top:-50%;left:-120%;width:70%;height:200%;background:linear-gradient(90deg,transparent,rgba(255,248,220,.55),transparent);transform:rotate(28deg);animation:orbShine 4.5s infinite ease-in-out}
+@keyframes orbPulse{0%,100%{transform:translate(-50%,-50%) scale(.96);opacity:.55;box-shadow:0 0 22px rgba(255,215,100,.25),inset 0 0 15px rgba(255,235,160,.25)}50%{transform:translate(-50%,-50%) scale(1.04);opacity:1;box-shadow:0 0 50px rgba(255,225,130,.65),inset 0 0 32px rgba(255,245,200,.6)}}
+@keyframes orbShine{0%,55%{left:-120%}100%{left:160%}}
 .hidden{display:none!important}
 .serif{font-family:'Cormorant Garamond',Georgia,serif}
 .top-tag{position:relative;z-index:3;font-size:.82rem;font-weight:600;letter-spacing:2.5px;text-transform:uppercase;color:#ffe699;text-shadow:0 2px 10px rgba(0,0,0,1)}
@@ -22,6 +28,7 @@ canvas{position:fixed;inset:0;pointer-events:none;z-index:0}
 .front-desc{position:relative;z-index:3;font-size:1rem;font-weight:400;color:#fff9eb;line-height:1.45;max-width:305px;text-shadow:0 2px 14px rgba(0,0,0,1)}
 .tap-hint{position:relative;z-index:3;font-size:.82rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#140c02;padding:12px 24px;border:1px solid #fff0bd;border-radius:30px;background:linear-gradient(90deg,#b48811,#ffe699,#b48811);box-shadow:0 6px 24px rgba(0,0,0,.9);animation:pulse 2.2s infinite}
 @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
+/* ВТОРОЙ ЭКРАН С ПРОГРАММОЙ */
 .b-head{font-size:1.25rem;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:#f7dfa0;border-bottom:1px solid rgba(212,175,55,.3);padding-bottom:8px;width:100%}
 .b-lead{font-size:.84rem;line-height:1.45;color:#e6dcc8;margin:10px 0;font-weight:300}
 .details{width:100%;background:linear-gradient(90deg,rgba(45,14,28,.7),rgba(13,38,31,.7));border:1px solid rgba(212,175,55,.4);border-radius:12px;padding:11px 13px;text-align:left;font-size:.8rem;line-height:1.55;color:#f7e7be}
@@ -42,6 +49,7 @@ canvas{position:fixed;inset:0;pointer-events:none;z-index:0}
 <div class="scene">
   <div class="card">
     <div class="frame front-cover" id="frontSide" onclick="openInvite()">
+      <div class="orb-magic"></div>
       <div>
         <div class="top-tag">✦ Тайное послание Высшего Ковена Puig СПб ✦</div>
         <div class="serif main-title">Орден Золотого<br>Флакона</div>
@@ -130,4 +138,3 @@ anim();
 </script>
 </body>
 </html>
-

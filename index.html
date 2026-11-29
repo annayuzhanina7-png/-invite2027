@@ -7,19 +7,22 @@
 <style>
 @import url('https://googleapis.com');
 *{box-sizing:border-box;margin:0;padding:0}
-body{min-height:100vh;display:flex;justify-content:center;align-items:center;background:radial-gradient(circle at 20% 20%,#240b18 0%,#071411 45%,#050408 100%);font-family:'Montserrat',sans-serif;color:#f5ebd6;padding:16px;overflow-x:hidden}
+body{min-height:100vh;display:flex;justify-content:center;align-items:center;background:radial-gradient(circle at 20% 20%,#240b18 0%,#071411 45%,#050408 100%);font-family:'Montserrat',sans-serif;color:#f5ebd6;padding:16px;overflow-x:hidden;perspective:1000px}
 canvas{position:fixed;inset:0;pointer-events:none;z-index:0}
-.scene{width:100%;max-width:390px;z-index:1;margin:auto}
+.scene{width:100%;max-width:390px;z-index:1;margin:auto;transition:transform .15s ease-out}
 .card{width:100%;min-height:660px;border-radius:22px;background:linear-gradient(160deg,rgba(26,10,19,.97) 0%,rgba(9,20,17,.99) 55%,rgba(8,6,12,1) 100%);border:1.5px solid rgba(212,175,55,.75);box-shadow:0 20px 55px rgba(0,0,0,.92),0 0 38px rgba(212,175,55,.25);padding:14px;display:flex;flex-direction:column;position:relative}
-.frame{flex:1;border:1px solid rgba(212,175,55,.45);border-radius:16px;padding:24px 18px;display:flex;flex-direction:column;justify-content:space-between;align-items:center;text-align:center;position:relative;transition:opacity .5s ease,transform .5s ease;overflow:hidden}
+.frame{flex:1;border:1px solid rgba(212,175,55,.45);border-radius:16px;padding:24px 18px;display:flex;flex-direction:column;justify-content:space-between;align-items:center;text-align:center;position:relative;transition:opacity .55s ease,transform .55s ease,filter .4s ease;overflow:hidden}
 .frame::before{content:'';position:absolute;inset:6px;border:1px solid rgba(212,175,55,.25);border-radius:12px;pointer-events:none;z-index:2}
 /* ОБЛОЖКА С ЗОЛОТЫМ ХРУСТАЛЬНЫМ ШАРОМ */
 .front-cover{background:linear-gradient(180deg,rgba(10,6,12,.82) 0%,rgba(10,6,12,.12) 36%,rgba(10,6,12,.12) 64%,rgba(10,6,12,.9) 100%),url('IMG_8614.jpeg') center/cover no-repeat;cursor:pointer}
-/* ЭФФЕКТ ЖИВОГО СИЯНИЯ И БЛИКА НА ШАРЕ */
+/* ЭФФЕКТ ЖИВОГО СИЯНИЯ, ВИХРЯ И БЛИКА НА ШАРЕ */
 .orb-magic{position:absolute;top:49%;left:50%;transform:translate(-50%,-50%);width:158px;height:158px;border-radius:50%;pointer-events:none;z-index:2;overflow:hidden;box-shadow:0 0 35px rgba(255,224,130,.35),inset 0 0 25px rgba(255,235,160,.4);animation:orbPulse 3.2s infinite ease-in-out}
-.orb-magic::after{content:'';position:absolute;top:-50%;left:-120%;width:70%;height:200%;background:linear-gradient(90deg,transparent,rgba(255,248,220,.55),transparent);transform:rotate(28deg);animation:orbShine 4.5s infinite ease-in-out}
-@keyframes orbPulse{0%,100%{transform:translate(-50%,-50%) scale(.96);opacity:.55;box-shadow:0 0 22px rgba(255,215,100,.25),inset 0 0 15px rgba(255,235,160,.25)}50%{transform:translate(-50%,-50%) scale(1.04);opacity:1;box-shadow:0 0 50px rgba(255,225,130,.65),inset 0 0 32px rgba(255,245,200,.6)}}
+.orb-magic::before{content:'✦  ✧  ✦';position:absolute;inset:15px;border-radius:50%;border:1px dashed rgba(255,236,170,.35);display:flex;justify-content:center;align-items:center;color:rgba(255,244,200,.65);font-size:1.1rem;letter-spacing:14px;animation:orbSpin 14s linear infinite}
+.orb-magic::after{content:'';position:absolute;top:-50%;left:-120%;width:70%;height:200%;background:linear-gradient(90deg,transparent,rgba(255,248,220,.6),transparent);transform:rotate(28deg);animation:orbShine 4.5s infinite ease-in-out}
+@keyframes orbPulse{0%,100%{transform:translate(-50%,-50%) scale(.96);opacity:.6;box-shadow:0 0 22px rgba(255,215,100,.25),inset 0 0 15px rgba(255,235,160,.25)}50%{transform:translate(-50%,-50%) scale(1.05);opacity:1;box-shadow:0 0 55px rgba(255,225,130,.75),inset 0 0 35px rgba(255,245,200,.65)}}
+@keyframes orbSpin{0%{transform:rotate(0deg)}100%{transform:rotate(360deg)}}
 @keyframes orbShine{0%,55%{left:-120%}100%{left:160%}}
+.flash-out{opacity:0!important;transform:scale(1.06)!important;filter:brightness(2.2)!important}
 .hidden{display:none!important}
 .serif{font-family:'Cormorant Garamond',Georgia,serif}
 .top-tag{position:relative;z-index:3;font-size:.82rem;font-weight:600;letter-spacing:2.5px;text-transform:uppercase;color:#ffe699;text-shadow:0 2px 10px rgba(0,0,0,1)}
@@ -46,7 +49,7 @@ canvas{position:fixed;inset:0;pointer-events:none;z-index:0}
 </head>
 <body>
 <canvas id="sparks"></canvas>
-<div class="scene">
+<div class="scene" id="scene">
   <div class="card">
     <div class="frame front-cover" id="frontSide" onclick="openInvite()">
       <div class="orb-magic"></div>
@@ -91,22 +94,30 @@ canvas{position:fixed;inset:0;pointer-events:none;z-index:0}
 
 <script>
 function openInvite(){
+  if(typeof DeviceOrientationEvent!=='undefined'&&typeof DeviceOrientationEvent.requestPermission==='function'){
+    DeviceOrientationEvent.requestPermission().catch(()=>{});
+  }
   const f=document.getElementById('frontSide');
   const b=document.getElementById('backSide');
-  f.style.opacity='0';
-  f.style.transform='scale(0.95)';
+  f.classList.add('flash-out');
+  for(let i=0;i<35;i++) sparks.push(new Spark(true));
   setTimeout(()=>{
     f.classList.add('hidden');
     b.classList.remove('hidden');
-    for(let i=0;i<25;i++) sparks.push(new Spark(true));
-  },300);
+  },380);
 }
 function confirmGo(){
   const b=document.getElementById('rsvpBtn');
   b.classList.add('ok');
   b.innerHTML='✦ Круг замкнулся! Ждём тебя 10 декабря ✦';
-  for(let i=0;i<40;i++) sparks.push(new Spark(true));
+  for(let i=0;i<45;i++) sparks.push(new Spark(true));
 }
+window.addEventListener('deviceorientation',e=>{
+  if(e.gamma===null||e.beta===null)return;
+  const rx=Math.max(-8,Math.min(8,(e.beta-45)*0.2));
+  const ry=Math.max(-8,Math.min(8,e.gamma*0.25));
+  document.getElementById('scene').style.transform=`rotateX(${-rx}deg) rotateY(${ry}deg)`;
+});
 const c=document.getElementById('sparks'),ctx=c.getContext('2d');
 let w,h,sparks=[];
 function resize(){w=c.width=window.innerWidth;h=c.height=window.innerHeight}
@@ -130,11 +141,3 @@ class Spark{
 for(let i=0;i<45;i++) sparks.push(new Spark(false));
 function anim(){
   ctx.clearRect(0,0,w,h);
-  if(sparks.length<55 && Math.random()<0.28) sparks.push(new Spark(false));
-  sparks.forEach((s,i)=>{s.update();s.draw();if(s.a<=0)sparks.splice(i,1)});
-  requestAnimationFrame(anim);
-}
-anim();
-</script>
-</body>
-</html>

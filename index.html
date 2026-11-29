@@ -8,50 +8,51 @@
 @import url('https://googleapis.com');
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 body{min-height:100vh;display:flex;justify-content:center;align-items:center;background:radial-gradient(circle at 20% 20%,#240b18 0%,#071411 45%,#050408 100%);font-family:'Montserrat',sans-serif;color:#f5ebd6;padding:16px;overflow-x:hidden}
-#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:99}
+#sparks{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
 .scene{width:100%;max-width:390px;margin:auto;position:relative;z-index:1}
 .card{width:100%;min-height:660px;border-radius:22px;background:linear-gradient(160deg,#1a0a13 0%,#091411 55%,#08060c 100%);border:1.5px solid rgba(212,175,55,.75);box-shadow:0 20px 55px rgba(0,0,0,.92),0 0 38px rgba(212,175,55,.25);padding:14px;display:flex;flex-direction:column;position:relative}
 .frame{flex:1;border:1px solid rgba(212,175,55,.45);border-radius:16px;padding:22px 16px;display:flex;flex-direction:column;justify-content:space-between;align-items:center;text-align:center;position:relative;overflow:hidden}
-.front-cover{background:linear-gradient(180deg,rgba(10,6,12,.82) 0%,rgba(10,6,12,.12) 36%,rgba(10,6,12,.12) 64%,rgba(10,6,12,.9) 100%),url('IMG_8614.jpeg') center/cover no-repeat}
-.orb-magic{position:absolute;top:49%;left:50%;transform:translate(-50%,-50%);width:158px;height:158px;border-radius:50%;pointer-events:none;overflow:hidden;box-shadow:0 0 35px rgba(255,224,130,.4),inset 0 0 25px rgba(255,235,160,.45);animation:orbPulse 3s infinite ease-in-out}
-.orb-magic::after{content:'';position:absolute;top:-50%;left:-120%;width:70%;height:200%;background:linear-gradient(90deg,transparent,rgba(255,248,220,.65),transparent);transform:rotate(28deg);animation:orbShine 4s infinite ease-in-out}
-@keyframes orbPulse{0%,100%{transform:translate(-50%,-50%) scale(.96);opacity:.65}50%{transform:translate(-50%,-50%) scale(1.05);opacity:1}}
-@keyframes orbShine{0%,55%{left:-120%}100%{left:160%}}
-@keyframes fadeIn{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:scale(1)}}
-.reveal{animation:fadeIn .5s ease forwards}
+.front-cover{background:linear-gradient(180deg,rgba(10,6,12,.82) 0%,rgba(10,6,12,.1) 36%,rgba(10,6,12,.1) 64%,rgba(10,6,12,.9) 100%),url('IMG_8614.jpeg') center/cover no-repeat}
+/* УСИЛЕННЫЕ ЭФФЕКТЫ НА ХРУСТАЛЬНОМ ШАРЕ */
+.orb-magic{position:absolute;top:49%;left:50%;transform:translate(-50%,-50%);width:166px;height:166px;border-radius:50%;pointer-events:none;overflow:hidden;box-shadow:0 0 45px rgba(255,224,130,.55),inset 0 0 30px rgba(255,235,160,.6);animation:orbPulse 2.8s infinite ease-in-out}
+.orb-ring{position:absolute;top:49%;left:50%;width:184px;height:184px;margin:-92px 0 0 -92px;border-radius:50%;border:1px dashed rgba(255,230,140,.45);pointer-events:none;animation:spin 18s linear infinite}
+.orb-ring::before{content:'✦   ✧   ✦   ✧';position:absolute;inset:6px;border-radius:50%;border:1px dotted rgba(255,244,200,.35);display:flex;justify-content:center;align-items:flex-start;font-size:.75rem;color:#ffe699;letter-spacing:16px}
+.orb-magic::after{content:'';position:absolute;top:-50%;left:-120%;width:75%;height:200%;background:linear-gradient(90deg,transparent,rgba(255,250,225,.75),transparent);transform:rotate(28deg);animation:orbShine 3.8s infinite ease-in-out}
+@keyframes orbPulse{0%,100%{transform:translate(-50%,-50%) scale(.95);opacity:.65;box-shadow:0 0 28px rgba(255,215,100,.35),inset 0 0 18px rgba(255,235,160,.35)}50%{transform:translate(-50%,-50%) scale(1.06);opacity:1;box-shadow:0 0 65px rgba(255,225,130,.85),inset 0 0 40px rgba(255,245,200,.75)}}
+@keyframes spin{0%{transform:rotate(0deg)}100%{transform:rotate(360deg)}}
+@keyframes orbShine{0%,45%{left:-120%}100%{left:165%}}
+@keyframes fadeIn{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:scale(1)}}
+.reveal{animation:fadeIn .45s ease forwards}
 .serif{font-family:'Cormorant Garamond',Georgia,serif}
-.top-tag{font-size:.82rem;font-weight:600;letter-spacing:2.5px;text-transform:uppercase;color:#ffe699;text-shadow:0 2px 10px #000}
-.main-title{font-size:2.15rem;font-weight:700;line-height:1.1;color:#fff0bd;text-transform:uppercase;letter-spacing:1.8px;margin:10px 0 6px;text-shadow:0 3px 16px #000,0 0 28px rgba(212,175,55,.7)}
-.sub-title{font-size:1.18rem;font-weight:600;font-style:italic;color:#f7dfa0;letter-spacing:.8px;text-shadow:0 2px 12px #000}
-.front-desc{font-size:1rem;color:#fff9eb;line-height:1.45;max-width:305px;text-shadow:0 2px 14px #000}
+.top-tag{font-size:.82rem;font-weight:600;letter-spacing:2.5px;text-transform:uppercase;color:#ffe699;text-shadow:0 2px 10px #000;position:relative;z-index:3}
+.main-title{font-size:2.15rem;font-weight:700;line-height:1.1;color:#fff0bd;text-transform:uppercase;letter-spacing:1.8px;margin:10px 0 6px;text-shadow:0 3px 16px #000,0 0 28px rgba(212,175,55,.7);position:relative;z-index:3}
+.sub-title{font-size:1.18rem;font-weight:600;font-style:italic;color:#f7dfa0;letter-spacing:.8px;text-shadow:0 2px 12px #000;position:relative;z-index:3}
+.front-desc{font-size:1rem;color:#fff9eb;line-height:1.45;max-width:305px;text-shadow:0 2px 14px #000;position:relative;z-index:3}
 .tap-btn{width:100%;font-family:'Montserrat',sans-serif;font-size:.84rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#140c02;padding:14px 20px;border:1px solid #fff0bd;border-radius:30px;background:linear-gradient(90deg,#b48811,#ffe699,#b48811);box-shadow:0 6px 24px rgba(0,0,0,.9);cursor:pointer;position:relative;z-index:10}
-.b-head{font-size:1.2rem;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:#f7dfa0;border-bottom:1px solid rgba(212,175,55,.3);padding-bottom:6px;width:100%}
-.b-lead{font-size:.8rem;line-height:1.4;color:#e6dcc8;margin:6px 0;font-weight:300}
-.details{width:100%;background:linear-gradient(90deg,rgba(45,14,28,.75),rgba(13,38,31,.75));border:1px solid rgba(212,175,55,.4);border-radius:12px;padding:9px 12px;text-align:left;font-size:.77rem;line-height:1.48;color:#f7e7be}
+/* ВТОРАЯ СТОРОНА */
+.b-head{font-size:1.22rem;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:#f7dfa0;border-bottom:1px solid rgba(212,175,55,.3);padding-bottom:7px;width:100%}
+.b-lead{font-size:.82rem;line-height:1.42;color:#e6dcc8;margin:7px 0;font-weight:300}
+.details{width:100%;background:linear-gradient(90deg,rgba(45,14,28,.75),rgba(13,38,31,.75));border:1px solid rgba(212,175,55,.4);border-radius:12px;padding:10px 12px;text-align:left;font-size:.78rem;line-height:1.5;color:#f7e7be}
 .details b{color:#f7dfa0}
-.timer-wrap{width:100%;margin:7px 0;padding:8px 10px;border-radius:12px;background:rgba(12,8,18,.8);border:1px solid rgba(212,175,55,.45)}
-.timer-lbl{font-size:.65rem;letter-spacing:1.8px;text-transform:uppercase;color:#d4af37;margin-bottom:5px;font-weight:600}
-.timer-grid{display:flex;justify-content:space-around;align-items:center}
-.t-box{display:flex;flex-direction:column;align-items:center;min-width:52px}
-.t-num{font-family:'Cormorant Garamond',Georgia,serif;font-size:1.45rem;font-weight:700;color:#fff0bd;line-height:1}
-.t-txt{font-size:.6rem;text-transform:uppercase;letter-spacing:1px;color:#cbb89d;margin-top:2px}
-.t-sep{color:#d4af37;font-weight:700;font-size:1.1rem;padding-bottom:10px}
-.prog{width:100%;text-align:left;margin:6px 0}
-.prog-t{font-size:.71rem;text-transform:uppercase;letter-spacing:1.5px;color:#d4af37;margin-bottom:4px;font-weight:600}
-.prog ul{list-style:none;font-size:.75rem;line-height:1.42;color:#dfd5c5}
+.days-badge{width:100%;margin:8px 0;padding:8px 12px;border-radius:12px;background:rgba(12,8,18,.8);border:1px solid rgba(212,175,55,.45);font-size:.76rem;letter-spacing:1.2px;text-transform:uppercase;color:#f7dfa0;font-weight:600}
+.days-badge span{font-family:'Cormorant Garamond',Georgia,serif;font-size:1.35rem;font-weight:700;color:#fff0bd;margin:0 4px}
+.prog{width:100%;text-align:left;margin:7px 0}
+.prog-t{font-size:.73rem;text-transform:uppercase;letter-spacing:1.5px;color:#d4af37;margin-bottom:5px;font-weight:600}
+.prog ul{list-style:none;font-size:.77rem;line-height:1.45;color:#dfd5c5}
 .prog li{padding-left:14px;position:relative;margin-bottom:3px}
-.prog li::before{content:'✦';position:absolute;left:0;color:#d4af37;font-size:.65rem}
-.dress-box{font-size:.72rem;line-height:1.38;color:#d8c3a5;font-style:italic;background:rgba(0,0,0,.4);padding:8px 10px;border-radius:10px;border-left:2px solid #d4af37;text-align:left;width:100%}
-.must{font-size:.75rem;font-weight:600;color:#f7dfa0;margin:6px 0}
-.btn{width:100%;padding:12px;border-radius:30px;border:1px solid #f7dfa0;background:linear-gradient(90deg,#9c7316,#f3d583,#9c7316);color:#140c02;font-family:'Montserrat',sans-serif;font-weight:700;font-size:.82rem;letter-spacing:1px;text-transform:uppercase;cursor:pointer}
+.prog li::before{content:'✦';position:absolute;left:0;color:#d4af37;font-size:.66rem}
+.dress-box{font-size:.74rem;line-height:1.4;color:#d8c3a5;font-style:italic;background:rgba(0,0,0,.4);padding:8px 10px;border-radius:10px;border-left:2px solid #d4af37;text-align:left;width:100%}
+.must{font-size:.77rem;font-weight:600;color:#f7dfa0;margin:8px 0}
+.btn{width:100%;padding:13px;border-radius:30px;border:1px solid #f7dfa0;background:linear-gradient(90deg,#9c7316,#f3d583,#9c7316);color:#140c02;font-family:'Montserrat',sans-serif;font-weight:700;font-size:.83rem;letter-spacing:1px;text-transform:uppercase;cursor:pointer}
 .btn.ok{background:linear-gradient(90deg,#134e4a,#065f46);color:#f7dfa0;border-color:#34d399}
 </style>
 </head>
 <body>
-<canvas id="fx"></canvas>
+<canvas id="sparks"></canvas>
 <div class="scene">
   <div class="card">
     <div class="frame front-cover" id="s1">
+      <div class="orb-ring"></div>
       <div class="orb-magic"></div>
       <div>
         <div class="top-tag">✦ Тайное послание Высшего Ковена Puig СПб ✦</div>
@@ -60,7 +61,7 @@ body{min-height:100vh;display:flex;justify-content:center;align-items:center;bac
       </div>
       <div style="display:flex;flex-direction:column;align-items:center;gap:14px;width:100%">
         <div class="front-desc">Звёзды сошлись, а хрустальный шар уже предсказал главный сбор года…</div>
-        <button type="button" class="tap-btn" onclick="document.getElementById('s1').style.display='none';const b=document.getElementById('s2');b.style.display='flex';b.classList.add('reveal');boom(75)">Коснись, чтобы вскрыть печать</button>
+        <button type="button" class="tap-btn" onclick="document.getElementById('s1').style.display='none';document.getElementById('sparks').style.display='none';const b=document.getElementById('s2');b.style.display='flex';b.classList.add('reveal')">Коснись, чтобы вскрыть печать</button>
       </div>
     </div>
 
@@ -70,20 +71,9 @@ body{min-height:100vh;display:flex;justify-content:center;align-items:center;bac
       <div class="details">
         🕯 <b>Когда:</b> 10 декабря, сбор в 18:00<br>
         🏰 <b>Где:</b> Бар «Молот ведьм», СПб<br>
-        <span style="color:#d6c7b2;font-size:.71rem">(ул. Разъезжая, 43 / м. Лиговский пр.)</span>
+        <span style="color:#d6c7b2;font-size:.72rem">(ул. Разъезжая, 43 / м. Лиговский пр.)</span>
       </div>
-      <div class="timer-wrap" id="tBox">
-        <div class="timer-lbl">✦ До открытия портала осталось ✦</div>
-        <div class="timer-grid">
-          <div class="t-box"><span class="t-num" id="d">11</span><span class="t-txt">дней</span></div>
-          <span class="t-sep">:</span>
-          <div class="t-box"><span class="t-num" id="h">14</span><span class="t-txt">часов</span></div>
-          <span class="t-sep">:</span>
-          <div class="t-box"><span class="t-num" id="m">45</span><span class="t-txt">минут</span></div>
-          <span class="t-sep">:</span>
-          <div class="t-box"><span class="t-num" id="s">00</span><span class="t-txt">секунд</span></div>
-        </div>
-      </div>
+      <div class="days-badge" id="daysBox">✦ До открытия портала: <span id="dCnt">11</span> дней ✦</div>
       <div class="prog">
         <div class="prog-t">В программе тайного вечера:</div>
         <ul>
@@ -97,41 +87,34 @@ body{min-height:100vh;display:flex;justify-content:center;align-items:center;bac
         🖤 <b>Дресс-код: Dark Magic & Luxury</b> — чёрный, глубокий винный, изумрудный, бархат, кружево и золотые акценты, достойные Верховного Ковена.
       </div>
       <div class="must">Явка обязательна — без твоей магии круг не замкнётся! 🥂🔮</div>
-      <button type="button" class="btn" onclick="this.classList.add('ok');this.innerHTML='✦ Круг замкнулся! Ждём тебя 10 декабря ✦';boom(90)">Принять приглашение ✦</button>
+      <button type="button" class="btn" onclick="this.classList.add('ok');this.innerHTML='✦ Круг замкнулся! Ждём тебя 10 декабря ✦'">Принять приглашение ✦</button>
     </div>
   </div>
 </div>
 <script>
-const t=Date.UTC(2026,11,10,15,0,0);
-setInterval(()=>{
-  const f=t-Date.now();
-  if(f<=0){document.getElementById('tBox').innerHTML='<div class="timer-lbl">✦ Портал открыт! ✦</div>';return}
-  document.getElementById('d').textContent=String(Math.floor(f/86400000)).padStart(2,'0');
-  document.getElementById('h').textContent=String(Math.floor((f/3600000)%24)).padStart(2,'0');
-  document.getElementById('m').textContent=String(Math.floor((f/60000)%60)).padStart(2,'0');
-  document.getElementById('s').textContent=String(Math.floor((f/1000)%60)).padStart(2,'0');
-},1000);
-
-const cv=document.getElementById('fx'),cx=cv.getContext('2d');
+const target=Date.UTC(2026,11,10,15,0,0);
+const diff=target-Date.now();
+const box=document.getElementById('daysBox');
+if(diff<=0){
+  box.innerHTML='✦ Портал открыт! Шабаш начался! ✦';
+}else{
+  const days=Math.ceil(diff/86400000);
+  const w=(days%10===1&&days%100!==11)?'день':([2,3,4].includes(days%10)&&![12,13,14].includes(days%100))?'дня':'дней';
+  box.innerHTML=`✦ До открытия портала: <span>${days}</span> ${w} ✦`;
+}
+const cv=document.getElementById('sparks'),cx=cv.getContext('2d');
 let pts=[];
 function sz(){cv.width=innerWidth;cv.height=innerHeight}
 sz();onresize=sz;
-function boom(n){
-  const x0=cv.width/2,y0=cv.height/2;
-  for(let i=0;i<n;i++){
-    const a=Math.random()*6.28,sp=2+Math.random()*7;
-    pts.push({x:x0,y:y0,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp-1.5,r:1.5+Math.random()*2.5,a:1,c:Math.random()>.3?'255,230,140':'255,255,255'});
-  }
-}
+for(let i=0;i<55;i++) pts.push({x:cv.width/2+(Math.random()-.5)*160,y:cv.height/2+(Math.random()-.5)*180,r:1+Math.random()*2.2,vy:-(0.3+Math.random()*1.1),vx:(Math.random()-.5)*0.6,a:Math.random()});
 (function loop(){
   cx.clearRect(0,0,cv.width,cv.height);
-  for(let i=pts.length-1;i>=0;i--){
-    const p=pts[i];
-    p.x+=p.vx;p.y+=p.vy;p.vy+=0.08;p.a-=0.016;
-    if(p.a<=0){pts.splice(i,1);continue}
+  pts.forEach(p=>{
+    p.x+=p.vx;p.y+=p.vy;p.a-=0.004;
+    if(p.a<=0||p.y<cv.height*0.12){p.x=cv.width/2+(Math.random()-.5)*140;p.y=cv.height*0.52+(Math.random()-.5)*60;p.a=0.9}
     cx.beginPath();cx.arc(p.x,p.y,p.r,0,6.28);
-    cx.fillStyle=`rgba(${p.c},${p.a})`;cx.fill();
-  }
+    cx.fillStyle=`rgba(255,232,150,${p.a})`;cx.shadowBlur=8;cx.shadowColor='#ffd700';cx.fill();
+  });
   requestAnimationFrame(loop);
 })();
 </script>

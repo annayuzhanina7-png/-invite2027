@@ -13,9 +13,9 @@ body{min-height:100vh;display:flex;justify-content:center;align-items:center;bac
 .card{width:100%;min-height:660px;border-radius:22px;background:linear-gradient(160deg,#1a0a13 0%,#091411 55%,#08060c 100%);border:1.5px solid rgba(212,175,55,.75);box-shadow:0 20px 55px rgba(0,0,0,.92),0 0 38px rgba(212,175,55,.25);padding:14px;display:flex;flex-direction:column;position:relative}
 .frame{flex:1;border:1px solid rgba(212,175,55,.45);border-radius:16px;padding:22px 16px;display:flex;flex-direction:column;justify-content:space-between;align-items:center;text-align:center;position:relative;overflow:hidden}
 .front-cover{background:linear-gradient(180deg,rgba(10,6,12,.82) 0%,rgba(10,6,12,.1) 36%,rgba(10,6,12,.1) 64%,rgba(10,6,12,.9) 100%),url('IMG_8614.jpeg') center/cover no-repeat}
-/* ТОЧНАЯ ПОДГОНКА КРУГА ПОД ШАР НА ФОТО */
-.orb-magic{position:absolute;top:53.5%;left:50%;transform:translate(-50%,-50%);width:176px;height:176px;border-radius:50%;pointer-events:none;overflow:hidden;box-shadow:0 0 45px rgba(255,224,130,.55),inset 0 0 30px rgba(255,235,160,.6);animation:orbPulse 2.8s infinite ease-in-out}
-.orb-ring{position:absolute;top:53.5%;left:50%;width:196px;height:196px;margin:-98px 0 0 -98px;border-radius:50%;border:1px dashed rgba(255,230,140,.48);pointer-events:none;animation:spin 18s linear infinite}
+/* ТОЧНАЯ ПОДГОНКА ПОД СФЕРУ ШАРА (TOP: 44.5%) */
+.orb-magic{position:absolute;top:44.5%;left:50%;transform:translate(-50%,-50%);width:164px;height:164px;border-radius:50%;pointer-events:none;overflow:hidden;box-shadow:0 0 45px rgba(255,224,130,.55),inset 0 0 30px rgba(255,235,160,.6);animation:orbPulse 2.8s infinite ease-in-out}
+.orb-ring{position:absolute;top:44.5%;left:50%;width:182px;height:182px;margin:-91px 0 0 -91px;border-radius:50%;border:1px dashed rgba(255,230,140,.5);pointer-events:none;animation:spin 18s linear infinite}
 .orb-ring::before{content:'✦   ✧   ✦   ✧';position:absolute;inset:6px;border-radius:50%;border:1px dotted rgba(255,244,200,.35);display:flex;justify-content:center;align-items:flex-start;font-size:.75rem;color:#ffe699;letter-spacing:16px}
 .orb-magic::after{content:'';position:absolute;top:-50%;left:-120%;width:75%;height:200%;background:linear-gradient(90deg,transparent,rgba(255,250,225,.75),transparent);transform:rotate(28deg);animation:orbShine 3.8s infinite ease-in-out}
 @keyframes orbPulse{0%,100%{transform:translate(-50%,-50%) scale(.96);opacity:.68;box-shadow:0 0 28px rgba(255,215,100,.35),inset 0 0 18px rgba(255,235,160,.35)}50%{transform:translate(-50%,-50%) scale(1.05);opacity:1;box-shadow:0 0 65px rgba(255,225,130,.85),inset 0 0 40px rgba(255,245,200,.75)}}
@@ -107,12 +107,12 @@ const cv=document.getElementById('sparks'),cx=cv.getContext('2d');
 let pts=[];
 function sz(){cv.width=innerWidth;cv.height=innerHeight}
 sz();onresize=sz;
-for(let i=0;i<55;i++) pts.push({x:cv.width/2+(Math.random()-.5)*160,y:cv.height*0.53+(Math.random()-.5)*160,r:1+Math.random()*2.2,vy:-(0.3+Math.random()*1.1),vx:(Math.random()-.5)*0.6,a:Math.random()});
+for(let i=0;i<55;i++) pts.push({x:cv.width/2+(Math.random()-.5)*150,y:cv.height*0.45+(Math.random()-.5)*150,r:1+Math.random()*2.2,vy:-(0.3+Math.random()*1.1),vx:(Math.random()-.5)*0.6,a:Math.random()});
 (function loop(){
   cx.clearRect(0,0,cv.width,cv.height);
   pts.forEach(p=>{
     p.x+=p.vx;p.y+=p.vy;p.a-=0.004;
-    if(p.a<=0||p.y<cv.height*0.12){p.x=cv.width/2+(Math.random()-.5)*140;p.y=cv.height*0.54+(Math.random()-.5)*60;p.a=0.9}
+    if(p.a<=0||p.y<cv.height*0.12){p.x=cv.width/2+(Math.random()-.5)*130;p.y=cv.height*0.46+(Math.random()-.5)*55;p.a=0.9}
     cx.beginPath();cx.arc(p.x,p.y,p.r,0,6.28);
     cx.fillStyle='rgba(255,232,150,'+p.a+')';cx.shadowBlur=8;cx.shadowColor='#ffd700';cx.fill();
   });

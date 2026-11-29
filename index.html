@@ -7,8 +7,9 @@
 <style>
 @import url('https://googleapis.com');
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-body{min-height:100vh;display:flex;justify-content:center;align-items:center;background:radial-gradient(circle at 20% 20%,#240b18 0%,#071411 45%,#050408 100%);font-family:'Montserrat',sans-serif;color:#f5ebd6;padding:16px}
-.scene{width:100%;max-width:390px;margin:auto}
+body{min-height:100vh;display:flex;justify-content:center;align-items:center;background:radial-gradient(circle at 20% 20%,#240b18 0%,#071411 45%,#050408 100%);font-family:'Montserrat',sans-serif;color:#f5ebd6;padding:16px;overflow-x:hidden}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:99}
+.scene{width:100%;max-width:390px;margin:auto;position:relative;z-index:1}
 .card{width:100%;min-height:660px;border-radius:22px;background:linear-gradient(160deg,#1a0a13 0%,#091411 55%,#08060c 100%);border:1.5px solid rgba(212,175,55,.75);box-shadow:0 20px 55px rgba(0,0,0,.92),0 0 38px rgba(212,175,55,.25);padding:14px;display:flex;flex-direction:column;position:relative}
 .frame{flex:1;border:1px solid rgba(212,175,55,.45);border-radius:16px;padding:22px 16px;display:flex;flex-direction:column;justify-content:space-between;align-items:center;text-align:center;position:relative;overflow:hidden}
 .front-cover{background:linear-gradient(180deg,rgba(10,6,12,.82) 0%,rgba(10,6,12,.12) 36%,rgba(10,6,12,.12) 64%,rgba(10,6,12,.9) 100%),url('IMG_8614.jpeg') center/cover no-repeat}
@@ -16,6 +17,8 @@ body{min-height:100vh;display:flex;justify-content:center;align-items:center;bac
 .orb-magic::after{content:'';position:absolute;top:-50%;left:-120%;width:70%;height:200%;background:linear-gradient(90deg,transparent,rgba(255,248,220,.65),transparent);transform:rotate(28deg);animation:orbShine 4s infinite ease-in-out}
 @keyframes orbPulse{0%,100%{transform:translate(-50%,-50%) scale(.96);opacity:.65}50%{transform:translate(-50%,-50%) scale(1.05);opacity:1}}
 @keyframes orbShine{0%,55%{left:-120%}100%{left:160%}}
+@keyframes fadeIn{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:scale(1)}}
+.reveal{animation:fadeIn .5s ease forwards}
 .serif{font-family:'Cormorant Garamond',Georgia,serif}
 .top-tag{font-size:.82rem;font-weight:600;letter-spacing:2.5px;text-transform:uppercase;color:#ffe699;text-shadow:0 2px 10px #000}
 .main-title{font-size:2.15rem;font-weight:700;line-height:1.1;color:#fff0bd;text-transform:uppercase;letter-spacing:1.8px;margin:10px 0 6px;text-shadow:0 3px 16px #000,0 0 28px rgba(212,175,55,.7)}
@@ -45,6 +48,7 @@ body{min-height:100vh;display:flex;justify-content:center;align-items:center;bac
 </style>
 </head>
 <body>
+<canvas id="fx"></canvas>
 <div class="scene">
   <div class="card">
     <div class="frame front-cover" id="s1">
@@ -56,7 +60,7 @@ body{min-height:100vh;display:flex;justify-content:center;align-items:center;bac
       </div>
       <div style="display:flex;flex-direction:column;align-items:center;gap:14px;width:100%">
         <div class="front-desc">Звёзды сошлись, а хрустальный шар уже предсказал главный сбор года…</div>
-        <button type="button" class="tap-btn" onclick="document.getElementById('s1').style.display='none';document.getElementById('s2').style.display='flex'">Коснись, чтобы вскрыть печать</button>
+        <button type="button" class="tap-btn" onclick="document.getElementById('s1').style.display='none';const b=document.getElementById('s2');b.style.display='flex';b.classList.add('reveal');boom(75)">Коснись, чтобы вскрыть печать</button>
       </div>
     </div>
 
@@ -93,7 +97,7 @@ body{min-height:100vh;display:flex;justify-content:center;align-items:center;bac
         🖤 <b>Дресс-код: Dark Magic & Luxury</b> — чёрный, глубокий винный, изумрудный, бархат, кружево и золотые акценты, достойные Верховного Ковена.
       </div>
       <div class="must">Явка обязательна — без твоей магии круг не замкнётся! 🥂🔮</div>
-      <button type="button" class="btn" onclick="this.classList.add('ok');this.innerHTML='✦ Круг замкнулся! Ждём тебя 10 декабря ✦'">Принять приглашение ✦</button>
+      <button type="button" class="btn" onclick="this.classList.add('ok');this.innerHTML='✦ Круг замкнулся! Ждём тебя 10 декабря ✦';boom(90)">Принять приглашение ✦</button>
     </div>
   </div>
 </div>
@@ -107,6 +111,29 @@ setInterval(()=>{
   document.getElementById('m').textContent=String(Math.floor((f/60000)%60)).padStart(2,'0');
   document.getElementById('s').textContent=String(Math.floor((f/1000)%60)).padStart(2,'0');
 },1000);
+
+const cv=document.getElementById('fx'),cx=cv.getContext('2d');
+let pts=[];
+function sz(){cv.width=innerWidth;cv.height=innerHeight}
+sz();onresize=sz;
+function boom(n){
+  const x0=cv.width/2,y0=cv.height/2;
+  for(let i=0;i<n;i++){
+    const a=Math.random()*6.28,sp=2+Math.random()*7;
+    pts.push({x:x0,y:y0,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp-1.5,r:1.5+Math.random()*2.5,a:1,c:Math.random()>.3?'255,230,140':'255,255,255'});
+  }
+}
+(function loop(){
+  cx.clearRect(0,0,cv.width,cv.height);
+  for(let i=pts.length-1;i>=0;i--){
+    const p=pts[i];
+    p.x+=p.vx;p.y+=p.vy;p.vy+=0.08;p.a-=0.016;
+    if(p.a<=0){pts.splice(i,1);continue}
+    cx.beginPath();cx.arc(p.x,p.y,p.r,0,6.28);
+    cx.fillStyle=`rgba(${p.c},${p.a})`;cx.fill();
+  }
+  requestAnimationFrame(loop);
+})();
 </script>
 </body>
 </html>

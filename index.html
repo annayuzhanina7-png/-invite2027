@@ -7,37 +7,30 @@
 <style>
 @import url('https://googleapis.com');
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-body{min-height:100vh;display:flex;justify-content:center;align-items:center;background:radial-gradient(circle at 20% 20%,#240b18 0%,#071411 45%,#050408 100%);font-family:'Montserrat',sans-serif;color:#f5ebd6;padding:16px;overflow-x:hidden}
-canvas{position:fixed;inset:0;pointer-events:none;z-index:0}
-.scene{width:100%;max-width:390px;z-index:1;margin:auto}
-.card{width:100%;min-height:670px;border-radius:22px;background:linear-gradient(160deg,rgba(26,10,19,.97) 0%,rgba(9,20,17,.99) 55%,rgba(8,6,12,1) 100%);border:1.5px solid rgba(212,175,55,.75);box-shadow:0 20px 55px rgba(0,0,0,.92),0 0 38px rgba(212,175,55,.25);padding:14px;display:flex;flex-direction:column;position:relative}
-.frame{flex:1;border:1px solid rgba(212,175,55,.45);border-radius:16px;padding:22px 16px;display:flex;flex-direction:column;justify-content:space-between;align-items:center;text-align:center;position:relative;transition:opacity .45s ease,transform .45s ease,filter .35s ease;overflow:hidden}
-.frame::before{content:'';position:absolute;inset:6px;border:1px solid rgba(212,175,55,.25);border-radius:12px;pointer-events:none;z-index:2}
-.front-cover{background:linear-gradient(180deg,rgba(10,6,12,.82) 0%,rgba(10,6,12,.12) 36%,rgba(10,6,12,.12) 64%,rgba(10,6,12,.9) 100%),url('IMG_8614.jpeg') center/cover no-repeat;cursor:pointer}
-.orb-magic{position:absolute;top:49%;left:50%;transform:translate(-50%,-50%);width:158px;height:158px;border-radius:50%;pointer-events:none;z-index:2;overflow:hidden;box-shadow:0 0 35px rgba(255,224,130,.35),inset 0 0 25px rgba(255,235,160,.4);animation:orbPulse 3.2s infinite ease-in-out}
-.orb-magic::before{content:'✦  ✧  ✦';position:absolute;inset:15px;border-radius:50%;border:1px dashed rgba(255,236,170,.35);display:flex;justify-content:center;align-items:center;color:rgba(255,244,200,.65);font-size:1.1rem;letter-spacing:14px;animation:orbSpin 14s linear infinite}
-.orb-magic::after{content:'';position:absolute;top:-50%;left:-120%;width:70%;height:200%;background:linear-gradient(90deg,transparent,rgba(255,248,220,.6),transparent);transform:rotate(28deg);animation:orbShine 4.5s infinite ease-in-out}
-@keyframes orbPulse{0%,100%{transform:translate(-50%,-50%) scale(.96);opacity:.6;box-shadow:0 0 22px rgba(255,215,100,.25),inset 0 0 15px rgba(255,235,160,.25)}50%{transform:translate(-50%,-50%) scale(1.05);opacity:1;box-shadow:0 0 55px rgba(255,225,130,.75),inset 0 0 35px rgba(255,245,200,.65)}}
-@keyframes orbSpin{0%{transform:rotate(0deg)}100%{transform:rotate(360deg)}}
+body{min-height:100vh;display:flex;justify-content:center;align-items:center;background:radial-gradient(circle at 20% 20%,#240b18 0%,#071411 45%,#050408 100%);font-family:'Montserrat',sans-serif;color:#f5ebd6;padding:16px}
+.scene{width:100%;max-width:390px;margin:auto}
+.card{width:100%;min-height:660px;border-radius:22px;background:linear-gradient(160deg,#1a0a13 0%,#091411 55%,#08060c 100%);border:1.5px solid rgba(212,175,55,.75);box-shadow:0 20px 55px rgba(0,0,0,.92),0 0 38px rgba(212,175,55,.25);padding:14px;display:flex;flex-direction:column;position:relative}
+.frame{flex:1;border:1px solid rgba(212,175,55,.45);border-radius:16px;padding:22px 16px;display:flex;flex-direction:column;justify-content:space-between;align-items:center;text-align:center;position:relative;overflow:hidden}
+.front-cover{background:linear-gradient(180deg,rgba(10,6,12,.82) 0%,rgba(10,6,12,.12) 36%,rgba(10,6,12,.12) 64%,rgba(10,6,12,.9) 100%),url('IMG_8614.jpeg') center/cover no-repeat}
+.orb-magic{position:absolute;top:49%;left:50%;transform:translate(-50%,-50%);width:158px;height:158px;border-radius:50%;pointer-events:none;overflow:hidden;box-shadow:0 0 35px rgba(255,224,130,.4),inset 0 0 25px rgba(255,235,160,.45);animation:orbPulse 3s infinite ease-in-out}
+.orb-magic::after{content:'';position:absolute;top:-50%;left:-120%;width:70%;height:200%;background:linear-gradient(90deg,transparent,rgba(255,248,220,.65),transparent);transform:rotate(28deg);animation:orbShine 4s infinite ease-in-out}
+@keyframes orbPulse{0%,100%{transform:translate(-50%,-50%) scale(.96);opacity:.65}50%{transform:translate(-50%,-50%) scale(1.05);opacity:1}}
 @keyframes orbShine{0%,55%{left:-120%}100%{left:160%}}
-.flash-out{opacity:0!important;transform:scale(1.05)!important;filter:brightness(2)!important}
-.hidden{display:none!important}
 .serif{font-family:'Cormorant Garamond',Georgia,serif}
-.top-tag{position:relative;z-index:3;font-size:.82rem;font-weight:600;letter-spacing:2.5px;text-transform:uppercase;color:#ffe699;text-shadow:0 2px 10px rgba(0,0,0,1)}
-.main-title{position:relative;z-index:3;font-size:2.15rem;font-weight:700;line-height:1.1;color:#fff0bd;text-transform:uppercase;letter-spacing:1.8px;margin:10px 0 6px;text-shadow:0 3px 16px rgba(0,0,0,1),0 0 28px rgba(212,175,55,.7)}
-.sub-title{position:relative;z-index:3;font-size:1.18rem;font-weight:600;font-style:italic;color:#f7dfa0;letter-spacing:.8px;text-shadow:0 2px 12px rgba(0,0,0,1)}
-.front-desc{position:relative;z-index:3;font-size:1rem;font-weight:400;color:#fff9eb;line-height:1.45;max-width:305px;text-shadow:0 2px 14px rgba(0,0,0,1)}
-.tap-hint{position:relative;z-index:4;width:100%;font-family:'Montserrat',sans-serif;font-size:.82rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#140c02;padding:13px 20px;border:1px solid #fff0bd;border-radius:30px;background:linear-gradient(90deg,#b48811,#ffe699,#b48811);box-shadow:0 6px 24px rgba(0,0,0,.9);cursor:pointer;animation:pulse 2.2s infinite}
-@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.03)}}
+.top-tag{font-size:.82rem;font-weight:600;letter-spacing:2.5px;text-transform:uppercase;color:#ffe699;text-shadow:0 2px 10px #000}
+.main-title{font-size:2.15rem;font-weight:700;line-height:1.1;color:#fff0bd;text-transform:uppercase;letter-spacing:1.8px;margin:10px 0 6px;text-shadow:0 3px 16px #000,0 0 28px rgba(212,175,55,.7)}
+.sub-title{font-size:1.18rem;font-weight:600;font-style:italic;color:#f7dfa0;letter-spacing:.8px;text-shadow:0 2px 12px #000}
+.front-desc{font-size:1rem;color:#fff9eb;line-height:1.45;max-width:305px;text-shadow:0 2px 14px #000}
+.tap-btn{width:100%;font-family:'Montserrat',sans-serif;font-size:.84rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#140c02;padding:14px 20px;border:1px solid #fff0bd;border-radius:30px;background:linear-gradient(90deg,#b48811,#ffe699,#b48811);box-shadow:0 6px 24px rgba(0,0,0,.9);cursor:pointer;position:relative;z-index:10}
 .b-head{font-size:1.2rem;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:#f7dfa0;border-bottom:1px solid rgba(212,175,55,.3);padding-bottom:6px;width:100%}
 .b-lead{font-size:.8rem;line-height:1.4;color:#e6dcc8;margin:6px 0;font-weight:300}
-.details{width:100%;background:linear-gradient(90deg,rgba(45,14,28,.7),rgba(13,38,31,.7));border:1px solid rgba(212,175,55,.4);border-radius:12px;padding:9px 12px;text-align:left;font-size:.77rem;line-height:1.48;color:#f7e7be}
-.details b{color:#f7dfa0;font-weight:600}
-.timer-wrap{width:100%;margin:7px 0;padding:8px 10px;border-radius:12px;background:rgba(12,8,18,.75);border:1px solid rgba(212,175,55,.45);box-shadow:inset 0 0 15px rgba(212,175,55,.1)}
+.details{width:100%;background:linear-gradient(90deg,rgba(45,14,28,.75),rgba(13,38,31,.75));border:1px solid rgba(212,175,55,.4);border-radius:12px;padding:9px 12px;text-align:left;font-size:.77rem;line-height:1.48;color:#f7e7be}
+.details b{color:#f7dfa0}
+.timer-wrap{width:100%;margin:7px 0;padding:8px 10px;border-radius:12px;background:rgba(12,8,18,.8);border:1px solid rgba(212,175,55,.45)}
 .timer-lbl{font-size:.65rem;letter-spacing:1.8px;text-transform:uppercase;color:#d4af37;margin-bottom:5px;font-weight:600}
 .timer-grid{display:flex;justify-content:space-around;align-items:center}
-.t-box{display:flex;flex-direction:column;align-items:center;min-width:54px}
-.t-num{font-family:'Cormorant Garamond',Georgia,serif;font-size:1.45rem;font-weight:700;color:#fff0bd;line-height:1;text-shadow:0 0 10px rgba(212,175,55,.5)}
+.t-box{display:flex;flex-direction:column;align-items:center;min-width:52px}
+.t-num{font-family:'Cormorant Garamond',Georgia,serif;font-size:1.45rem;font-weight:700;color:#fff0bd;line-height:1}
 .t-txt{font-size:.6rem;text-transform:uppercase;letter-spacing:1px;color:#cbb89d;margin-top:2px}
 .t-sep{color:#d4af37;font-weight:700;font-size:1.1rem;padding-bottom:10px}
 .prog{width:100%;text-align:left;margin:6px 0}
@@ -46,16 +39,15 @@ canvas{position:fixed;inset:0;pointer-events:none;z-index:0}
 .prog li{padding-left:14px;position:relative;margin-bottom:3px}
 .prog li::before{content:'✦';position:absolute;left:0;color:#d4af37;font-size:.65rem}
 .dress-box{font-size:.72rem;line-height:1.38;color:#d8c3a5;font-style:italic;background:rgba(0,0,0,.4);padding:8px 10px;border-radius:10px;border-left:2px solid #d4af37;text-align:left;width:100%}
-.must{font-size:.75rem;font-weight:600;color:#f7dfa0;margin:6px 0;letter-spacing:.3px}
-.btn{width:100%;padding:12px;border-radius:30px;border:1px solid #f7dfa0;background:linear-gradient(90deg,#9c7316,#f3d583,#9c7316);color:#140c02;font-family:'Montserrat',sans-serif;font-weight:700;font-size:.82rem;letter-spacing:1px;text-transform:uppercase;cursor:pointer;box-shadow:0 6px 20px rgba(212,175,55,.35)}
+.must{font-size:.75rem;font-weight:600;color:#f7dfa0;margin:6px 0}
+.btn{width:100%;padding:12px;border-radius:30px;border:1px solid #f7dfa0;background:linear-gradient(90deg,#9c7316,#f3d583,#9c7316);color:#140c02;font-family:'Montserrat',sans-serif;font-weight:700;font-size:.82rem;letter-spacing:1px;text-transform:uppercase;cursor:pointer}
 .btn.ok{background:linear-gradient(90deg,#134e4a,#065f46);color:#f7dfa0;border-color:#34d399}
 </style>
 </head>
 <body>
-<canvas id="sparks"></canvas>
 <div class="scene">
   <div class="card">
-    <div class="frame front-cover" id="frontSide" onclick="openInvite()">
+    <div class="frame front-cover" id="s1">
       <div class="orb-magic"></div>
       <div>
         <div class="top-tag">✦ Тайное послание Высшего Ковена Puig СПб ✦</div>
@@ -63,14 +55,12 @@ canvas{position:fixed;inset:0;pointer-events:none;z-index:0}
         <div class="serif sub-title">Новогодний Шабаш • Северный Ковен</div>
       </div>
       <div style="display:flex;flex-direction:column;align-items:center;gap:14px;width:100%">
-        <div class="front-desc">
-          Звёзды сошлись, а хрустальный шар уже предсказал главный сбор года…
-        </div>
-        <button type="button" class="tap-hint" onclick="event.stopPropagation();openInvite()">Коснись, чтобы вскрыть печать</button>
+        <div class="front-desc">Звёзды сошлись, а хрустальный шар уже предсказал главный сбор года…</div>
+        <button type="button" class="tap-btn" onclick="document.getElementById('s1').style.display='none';document.getElementById('s2').style.display='flex'">Коснись, чтобы вскрыть печать</button>
       </div>
     </div>
 
-    <div class="frame hidden" id="backSide">
+    <div class="frame" id="s2" style="display:none">
       <div class="serif b-head">Новогодний Шабаш Ковена</div>
       <div class="b-lead">Приглашаем тебя на вечер, где магия высоких продаж встречается с настоящим волшебством.</div>
       <div class="details">
@@ -78,20 +68,18 @@ canvas{position:fixed;inset:0;pointer-events:none;z-index:0}
         🏰 <b>Где:</b> Бар «Молот ведьм», СПб<br>
         <span style="color:#d6c7b2;font-size:.71rem">(ул. Разъезжая, 43 / м. Лиговский пр.)</span>
       </div>
-
-      <div class="timer-wrap" id="timerBox">
+      <div class="timer-wrap" id="tBox">
         <div class="timer-lbl">✦ До открытия портала осталось ✦</div>
         <div class="timer-grid">
-          <div class="t-box"><span class="t-num" id="tDays">00</span><span class="t-txt">дней</span></div>
+          <div class="t-box"><span class="t-num" id="d">11</span><span class="t-txt">дней</span></div>
           <span class="t-sep">:</span>
-          <div class="t-box"><span class="t-num" id="tHours">00</span><span class="t-txt">часов</span></div>
+          <div class="t-box"><span class="t-num" id="h">14</span><span class="t-txt">часов</span></div>
           <span class="t-sep">:</span>
-          <div class="t-box"><span class="t-num" id="tMins">00</span><span class="t-txt">минут</span></div>
+          <div class="t-box"><span class="t-num" id="m">45</span><span class="t-txt">минут</span></div>
           <span class="t-sep">:</span>
-          <div class="t-box"><span class="t-num" id="tSecs">00</span><span class="t-txt">секунд</span></div>
+          <div class="t-box"><span class="t-num" id="s">00</span><span class="t-txt">секунд</span></div>
         </div>
       </div>
-
       <div class="prog">
         <div class="prog-t">В программе тайного вечера:</div>
         <ul>
@@ -105,23 +93,20 @@ canvas{position:fixed;inset:0;pointer-events:none;z-index:0}
         🖤 <b>Дресс-код: Dark Magic & Luxury</b> — чёрный, глубокий винный, изумрудный, бархат, кружево и золотые акценты, достойные Верховного Ковена.
       </div>
       <div class="must">Явка обязательна — без твоей магии круг не замкнётся! 🥂🔮</div>
-      <button type="button" class="btn" id="rsvpBtn" onclick="confirmGo()">Принять приглашение ✦</button>
+      <button type="button" class="btn" onclick="this.classList.add('ok');this.innerHTML='✦ Круг замкнулся! Ждём тебя 10 декабря ✦'">Принять приглашение ✦</button>
     </div>
   </div>
 </div>
-
 <script>
-let opened=false;
-function openInvite(){
-  if(opened)return;
-  opened=true;
-  const f=document.getElementById('frontSide');
-  const b=document.getElementById('backSide');
-  f.classList.add('flash-out');
-  for(let i=0;i<35;i++) sparks.push(new Spark(true));
-  setTimeout(()=>{
-    f.classList.add('hidden');
-    b.classList.remove('hidden');
-  },350);
-}
-function confirmGo(){
+const t=Date.UTC(2026,11,10,15,0,0);
+setInterval(()=>{
+  const f=t-Date.now();
+  if(f<=0){document.getElementById('tBox').innerHTML='<div class="timer-lbl">✦ Портал открыт! ✦</div>';return}
+  document.getElementById('d').textContent=String(Math.floor(f/86400000)).padStart(2,'0');
+  document.getElementById('h').textContent=String(Math.floor((f/3600000)%24)).padStart(2,'0');
+  document.getElementById('m').textContent=String(Math.floor((f/60000)%60)).padStart(2,'0');
+  document.getElementById('s').textContent=String(Math.floor((f/1000)%60)).padStart(2,'0');
+},1000);
+</script>
+</body>
+</html>

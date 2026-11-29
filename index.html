@@ -10,12 +10,10 @@
 body{min-height:100vh;display:flex;justify-content:center;align-items:center;background:radial-gradient(circle at 20% 20%,#240b18 0%,#071411 45%,#050408 100%);font-family:'Montserrat',sans-serif;color:#f5ebd6;padding:16px;overflow-x:hidden}
 canvas{position:fixed;inset:0;pointer-events:none;z-index:0}
 .scene{width:100%;max-width:390px;z-index:1;margin:auto}
-.card{width:100%;min-height:660px;border-radius:22px;background:linear-gradient(160deg,rgba(26,10,19,.97) 0%,rgba(9,20,17,.99) 55%,rgba(8,6,12,1) 100%);border:1.5px solid rgba(212,175,55,.75);box-shadow:0 20px 55px rgba(0,0,0,.92),0 0 38px rgba(212,175,55,.25);padding:14px;display:flex;flex-direction:column;position:relative}
-.frame{flex:1;border:1px solid rgba(212,175,55,.45);border-radius:16px;padding:24px 18px;display:flex;flex-direction:column;justify-content:space-between;align-items:center;text-align:center;position:relative;transition:opacity .45s ease,transform .45s ease,filter .35s ease;overflow:hidden}
+.card{width:100%;min-height:670px;border-radius:22px;background:linear-gradient(160deg,rgba(26,10,19,.97) 0%,rgba(9,20,17,.99) 55%,rgba(8,6,12,1) 100%);border:1.5px solid rgba(212,175,55,.75);box-shadow:0 20px 55px rgba(0,0,0,.92),0 0 38px rgba(212,175,55,.25);padding:14px;display:flex;flex-direction:column;position:relative}
+.frame{flex:1;border:1px solid rgba(212,175,55,.45);border-radius:16px;padding:22px 16px;display:flex;flex-direction:column;justify-content:space-between;align-items:center;text-align:center;position:relative;transition:opacity .45s ease,transform .45s ease,filter .35s ease;overflow:hidden}
 .frame::before{content:'';position:absolute;inset:6px;border:1px solid rgba(212,175,55,.25);border-radius:12px;pointer-events:none;z-index:2}
-/* ОБЛОЖКА С ЗОЛОТЫМ ХРУСТАЛЬНЫМ ШАРОМ */
 .front-cover{background:linear-gradient(180deg,rgba(10,6,12,.82) 0%,rgba(10,6,12,.12) 36%,rgba(10,6,12,.12) 64%,rgba(10,6,12,.9) 100%),url('IMG_8614.jpeg') center/cover no-repeat;cursor:pointer}
-/* ЭФФЕКТ ЖИВОГО СИЯНИЯ, ВИХРЯ И БЛИКА НА ШАРЕ */
 .orb-magic{position:absolute;top:49%;left:50%;transform:translate(-50%,-50%);width:158px;height:158px;border-radius:50%;pointer-events:none;z-index:2;overflow:hidden;box-shadow:0 0 35px rgba(255,224,130,.35),inset 0 0 25px rgba(255,235,160,.4);animation:orbPulse 3.2s infinite ease-in-out}
 .orb-magic::before{content:'✦  ✧  ✦';position:absolute;inset:15px;border-radius:50%;border:1px dashed rgba(255,236,170,.35);display:flex;justify-content:center;align-items:center;color:rgba(255,244,200,.65);font-size:1.1rem;letter-spacing:14px;animation:orbSpin 14s linear infinite}
 .orb-magic::after{content:'';position:absolute;top:-50%;left:-120%;width:70%;height:200%;background:linear-gradient(90deg,transparent,rgba(255,248,220,.6),transparent);transform:rotate(28deg);animation:orbShine 4.5s infinite ease-in-out}
@@ -31,19 +29,25 @@ canvas{position:fixed;inset:0;pointer-events:none;z-index:0}
 .front-desc{position:relative;z-index:3;font-size:1rem;font-weight:400;color:#fff9eb;line-height:1.45;max-width:305px;text-shadow:0 2px 14px rgba(0,0,0,1)}
 .tap-hint{position:relative;z-index:4;width:100%;font-family:'Montserrat',sans-serif;font-size:.82rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#140c02;padding:13px 20px;border:1px solid #fff0bd;border-radius:30px;background:linear-gradient(90deg,#b48811,#ffe699,#b48811);box-shadow:0 6px 24px rgba(0,0,0,.9);cursor:pointer;animation:pulse 2.2s infinite}
 @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.03)}}
-/* ВТОРОЙ ЭКРАН С ПРОГРАММОЙ */
-.b-head{font-size:1.25rem;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:#f7dfa0;border-bottom:1px solid rgba(212,175,55,.3);padding-bottom:8px;width:100%}
-.b-lead{font-size:.84rem;line-height:1.45;color:#e6dcc8;margin:10px 0;font-weight:300}
-.details{width:100%;background:linear-gradient(90deg,rgba(45,14,28,.7),rgba(13,38,31,.7));border:1px solid rgba(212,175,55,.4);border-radius:12px;padding:11px 13px;text-align:left;font-size:.8rem;line-height:1.55;color:#f7e7be}
+.b-head{font-size:1.2rem;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:#f7dfa0;border-bottom:1px solid rgba(212,175,55,.3);padding-bottom:6px;width:100%}
+.b-lead{font-size:.8rem;line-height:1.4;color:#e6dcc8;margin:6px 0;font-weight:300}
+.details{width:100%;background:linear-gradient(90deg,rgba(45,14,28,.7),rgba(13,38,31,.7));border:1px solid rgba(212,175,55,.4);border-radius:12px;padding:9px 12px;text-align:left;font-size:.77rem;line-height:1.48;color:#f7e7be}
 .details b{color:#f7dfa0;font-weight:600}
-.prog{width:100%;text-align:left;margin:10px 0}
-.prog-t{font-size:.75rem;text-transform:uppercase;letter-spacing:1.5px;color:#d4af37;margin-bottom:6px;font-weight:600}
-.prog ul{list-style:none;font-size:.79rem;line-height:1.48;color:#dfd5c5}
-.prog li{padding-left:15px;position:relative;margin-bottom:4px}
-.prog li::before{content:'✦';position:absolute;left:0;color:#d4af37;font-size:.68rem}
-.dress-box{font-size:.76rem;line-height:1.42;color:#d8c3a5;font-style:italic;background:rgba(0,0,0,.4);padding:9px 11px;border-radius:10px;border-left:2px solid #d4af37;text-align:left;width:100%}
-.must{font-size:.79rem;font-weight:600;color:#f7dfa0;margin:9px 0;letter-spacing:.3px}
-.btn{width:100%;padding:13px;border-radius:30px;border:1px solid #f7dfa0;background:linear-gradient(90deg,#9c7316,#f3d583,#9c7316);color:#140c02;font-family:'Montserrat',sans-serif;font-weight:700;font-size:.85rem;letter-spacing:1px;text-transform:uppercase;cursor:pointer;box-shadow:0 6px 20px rgba(212,175,55,.35)}
+.timer-wrap{width:100%;margin:7px 0;padding:8px 10px;border-radius:12px;background:rgba(12,8,18,.75);border:1px solid rgba(212,175,55,.45);box-shadow:inset 0 0 15px rgba(212,175,55,.1)}
+.timer-lbl{font-size:.65rem;letter-spacing:1.8px;text-transform:uppercase;color:#d4af37;margin-bottom:5px;font-weight:600}
+.timer-grid{display:flex;justify-content:space-around;align-items:center}
+.t-box{display:flex;flex-direction:column;align-items:center;min-width:54px}
+.t-num{font-family:'Cormorant Garamond',Georgia,serif;font-size:1.45rem;font-weight:700;color:#fff0bd;line-height:1;text-shadow:0 0 10px rgba(212,175,55,.5)}
+.t-txt{font-size:.6rem;text-transform:uppercase;letter-spacing:1px;color:#cbb89d;margin-top:2px}
+.t-sep{color:#d4af37;font-weight:700;font-size:1.1rem;padding-bottom:10px}
+.prog{width:100%;text-align:left;margin:6px 0}
+.prog-t{font-size:.71rem;text-transform:uppercase;letter-spacing:1.5px;color:#d4af37;margin-bottom:4px;font-weight:600}
+.prog ul{list-style:none;font-size:.75rem;line-height:1.42;color:#dfd5c5}
+.prog li{padding-left:14px;position:relative;margin-bottom:3px}
+.prog li::before{content:'✦';position:absolute;left:0;color:#d4af37;font-size:.65rem}
+.dress-box{font-size:.72rem;line-height:1.38;color:#d8c3a5;font-style:italic;background:rgba(0,0,0,.4);padding:8px 10px;border-radius:10px;border-left:2px solid #d4af37;text-align:left;width:100%}
+.must{font-size:.75rem;font-weight:600;color:#f7dfa0;margin:6px 0;letter-spacing:.3px}
+.btn{width:100%;padding:12px;border-radius:30px;border:1px solid #f7dfa0;background:linear-gradient(90deg,#9c7316,#f3d583,#9c7316);color:#140c02;font-family:'Montserrat',sans-serif;font-weight:700;font-size:.82rem;letter-spacing:1px;text-transform:uppercase;cursor:pointer;box-shadow:0 6px 20px rgba(212,175,55,.35)}
 .btn.ok{background:linear-gradient(90deg,#134e4a,#065f46);color:#f7dfa0;border-color:#34d399}
 </style>
 </head>
@@ -62,7 +66,7 @@ canvas{position:fixed;inset:0;pointer-events:none;z-index:0}
         <div class="front-desc">
           Звёзды сошлись, а хрустальный шар уже предсказал главный сбор года…
         </div>
-        <button type="button" class="tap-hint" onclick="openInvite()">Коснись, чтобы вскрыть печать</button>
+        <button type="button" class="tap-hint" onclick="event.stopPropagation();openInvite()">Коснись, чтобы вскрыть печать</button>
       </div>
     </div>
 
@@ -72,8 +76,22 @@ canvas{position:fixed;inset:0;pointer-events:none;z-index:0}
       <div class="details">
         🕯 <b>Когда:</b> 10 декабря, сбор в 18:00<br>
         🏰 <b>Где:</b> Бар «Молот ведьм», СПб<br>
-        <span style="color:#d6c7b2;font-size:.74rem">(ул. Разъезжая, 43 / м. Лиговский пр.)</span>
+        <span style="color:#d6c7b2;font-size:.71rem">(ул. Разъезжая, 43 / м. Лиговский пр.)</span>
       </div>
+
+      <div class="timer-wrap" id="timerBox">
+        <div class="timer-lbl">✦ До открытия портала осталось ✦</div>
+        <div class="timer-grid">
+          <div class="t-box"><span class="t-num" id="tDays">00</span><span class="t-txt">дней</span></div>
+          <span class="t-sep">:</span>
+          <div class="t-box"><span class="t-num" id="tHours">00</span><span class="t-txt">часов</span></div>
+          <span class="t-sep">:</span>
+          <div class="t-box"><span class="t-num" id="tMins">00</span><span class="t-txt">минут</span></div>
+          <span class="t-sep">:</span>
+          <div class="t-box"><span class="t-num" id="tSecs">00</span><span class="t-txt">секунд</span></div>
+        </div>
+      </div>
+
       <div class="prog">
         <div class="prog-t">В программе тайного вечера:</div>
         <ul>
@@ -107,39 +125,3 @@ function openInvite(){
   },350);
 }
 function confirmGo(){
-  const b=document.getElementById('rsvpBtn');
-  b.classList.add('ok');
-  b.innerHTML='✦ Круг замкнулся! Ждём тебя 10 декабря ✦';
-  for(let i=0;i<45;i++) sparks.push(new Spark(true));
-}
-const c=document.getElementById('sparks'),ctx=c.getContext('2d');
-let w,h,sparks=[];
-function resize(){w=c.width=window.innerWidth;h=c.height=window.innerHeight}
-window.onresize=resize;resize();
-class Spark{
-  constructor(burst){
-    this.x=burst?w/2+(Math.random()-.5)*140:Math.random()*w;
-    this.y=burst?h/2+(Math.random()-.5)*140:h+10;
-    this.r=Math.random()*2+0.6;
-    this.vx=(Math.random()-.5)*(burst?5.5:0.5);
-    this.vy=burst?(Math.random()-.5)*5.5:-(Math.random()*0.9+0.3);
-    this.a=1;this.decay=burst?0.018:0.0035;
-  }
-  update(){this.x+=this.vx;this.y+=this.vy;this.a-=this.decay}
-  draw(){
-    ctx.beginPath();ctx.arc(this.x,this.y,this.r,0,Math.PI*2);
-    ctx.fillStyle=`rgba(247,223,160,${Math.max(0,this.a)})`;
-    ctx.shadowBlur=10;ctx.shadowColor='#d4af37';ctx.fill();
-  }
-}
-for(let i=0;i<45;i++) sparks.push(new Spark(false));
-function anim(){
-  ctx.clearRect(0,0,w,h);
-  if(sparks.length<55 && Math.random()<0.28) sparks.push(new Spark(false));
-  sparks.forEach((s,i)=>{s.update();s.draw();if(s.a<=0)sparks.splice(i,1)});
-  requestAnimationFrame(anim);
-}
-anim();
-</script>
-</body>
-</html>

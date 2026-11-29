@@ -1,3 +1,80 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Приглашение Ковена Puig</title>
+<style>
+@import url('https://googleapis.com');
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{min-height:100vh;display:flex;justify-content:center;align-items:center;background:radial-gradient(circle at 20% 20%,#240b18,#071411 45%,#050408);font-family:'Montserrat',sans-serif;color:#f5ebd6;padding:16px;overflow-x:hidden}
+#c{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+.snd{position:fixed;top:14px;right:14px;z-index:20;width:36px;height:36px;border-radius:50%;border:1px solid #d4af37;background:rgba(15,10,20,.8);color:#ffe699;font-size:1rem;cursor:pointer;display:none}
+.scene{width:100%;max-width:390px;margin:auto;position:relative;z-index:1}
+.card{width:100%;min-height:660px;border-radius:22px;background:linear-gradient(160deg,rgba(26,10,19,.95),rgba(9,20,17,.97) 55%,rgba(8,6,12,.98));border:1.5px solid rgba(212,175,55,.75);box-shadow:0 20px 55px rgba(0,0,0,.92),0 0 42px rgba(212,175,55,.28);padding:14px;display:flex;flex-direction:column}
+.frame{flex:1;border:1px solid rgba(212,175,55,.45);border-radius:16px;padding:22px 16px;display:flex;flex-direction:column;justify-content:space-between;align-items:center;text-align:center;position:relative;overflow:hidden}
+.front{background:linear-gradient(180deg,rgba(10,6,12,.82),rgba(10,6,12,.1) 36%,rgba(10,6,12,.1) 64%,rgba(10,6,12,.9)),url('IMG_8614.jpeg') center/cover no-repeat}
+.orb{position:absolute;top:46.5%;left:49.3%;transform:translate(-50%,-50%);width:154px;height:154px;border-radius:50%;pointer-events:none;overflow:hidden;box-shadow:0 0 42px rgba(255,224,130,.55),inset 0 0 28px rgba(255,235,160,.6);animation:p 2.8s infinite ease-in-out}
+.ring{position:absolute;top:46.5%;left:49.3%;width:168px;height:168px;margin:-84px 0 0 -84px;border-radius:50%;border:1px dashed rgba(255,230,140,.52);pointer-events:none;animation:sp 18s linear infinite}
+.ring::before{content:'✦ ✧ ✦ ✧';position:absolute;inset:5px;border-radius:50%;border:1px dotted rgba(255,244,200,.35);display:flex;justify-content:center;font-size:.7rem;color:#ffe699;letter-spacing:14px}
+.orb::after{content:'';position:absolute;top:-50%;left:-120%;width:75%;height:200%;background:linear-gradient(90deg,transparent,rgba(255,250,225,.75),transparent);transform:rotate(28deg);animation:sh 3.8s infinite ease-in-out}
+@keyframes p{0%,100%{transform:translate(-50%,-50%) scale(.96);opacity:.68}50%{transform:translate(-50%,-50%) scale(1.05);opacity:1}}
+@keyframes sp{to{transform:rotate(360deg)}}
+@keyframes sh{0%,45%{left:-120%}100%{left:165%}}
+.sf{font-family:'Cormorant Garamond',serif}
+.tag{font-size:.82rem;font-weight:600;letter-spacing:2.5px;text-transform:uppercase;color:#ffe699;text-shadow:0 2px 10px #000}
+.t1{font-size:2.15rem;font-weight:700;line-height:1.1;color:#fff0bd;text-transform:uppercase;letter-spacing:1.8px;margin:10px 0 6px;text-shadow:0 3px 16px #000,0 0 28px rgba(212,175,55,.7)}
+.t2{font-size:1.18rem;font-weight:600;font-style:italic;color:#f7dfa0;letter-spacing:.8px;text-shadow:0 2px 12px #000}
+.desc{font-size:1rem;color:#fff9eb;line-height:1.45;max-width:305px;text-shadow:0 2px 14px #000}
+.btn{width:100%;font:700 .84rem 'Montserrat',sans-serif;letter-spacing:1.5px;text-transform:uppercase;color:#140c02;padding:13px 18px;border:1px solid #fff0bd;border-radius:30px;background:linear-gradient(90deg,#b48811,#ffe699,#b48811);box-shadow:0 6px 24px rgba(0,0,0,.9);cursor:pointer;position:relative;z-index:10}
+.btn.ok{background:linear-gradient(90deg,#134e4a,#065f46);color:#f7dfa0;border-color:#34d399}
+.bh{font-size:1.22rem;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:#f7dfa0;border-bottom:1px solid rgba(212,175,55,.3);padding-bottom:7px;width:100%}
+.bl{font-size:.82rem;line-height:1.42;color:#e6dcc8;margin:7px 0;font-weight:300}
+.det{width:100%;background:linear-gradient(90deg,rgba(45,14,28,.75),rgba(13,38,31,.75));border:1px solid rgba(212,175,55,.4);border-radius:12px;padding:10px 12px;text-align:left;font-size:.78rem;line-height:1.5;color:#f7e7be}
+.det b{color:#f7dfa0}
+.db{width:100%;margin:8px 0;padding:8px 12px;border-radius:12px;background:rgba(12,8,18,.8);border:1px solid rgba(212,175,55,.45);font-size:.76rem;letter-spacing:1.2px;text-transform:uppercase;color:#f7dfa0;font-weight:600}
+.db span{font:700 1.35rem 'Cormorant Garamond',serif;color:#fff0bd;margin:0 4px}
+.pr{width:100%;text-align:left;margin:7px 0}
+.pt{font-size:.73rem;text-transform:uppercase;letter-spacing:1.5px;color:#d4af37;margin-bottom:5px;font-weight:600}
+.pr ul{list-style:none;font-size:.77rem;line-height:1.45;color:#dfd5c5}
+.pr li{padding-left:14px;position:relative;margin-bottom:3px}
+.pr li::before{content:'✦';position:absolute;left:0;color:#d4af37;font-size:.66rem}
+.dr{font-size:.74rem;line-height:1.4;color:#d8c3a5;font-style:italic;background:rgba(0,0,0,.4);padding:8px 10px;border-radius:10px;border-left:2px solid #d4af37;text-align:left;width:100%}
+.ms{font-size:.77rem;font-weight:600;color:#f7dfa0;margin:8px 0}
+</style>
+</head>
+<body>
+<button type="button" class="snd" id="sb" onclick="togSnd()">♪</button>
+<canvas id="c"></canvas>
+<div class="scene"><div class="card">
+<div class="frame front" id="s1">
+  <div class="ring"></div><div class="orb"></div>
+  <div>
+    <div class="tag">✦ Тайное послание Высшего Ковена Puig СПб ✦</div>
+    <div class="sf t1">Орден Золотого<br>Флакона</div>
+    <div class="sf t2">Новогодний Шабаш • Северный Ковен</div>
+  </div>
+  <div style="display:flex;flex-direction:column;align-items:center;gap:14px;width:100%">
+    <div class="desc">Звёзды сошлись, а хрустальный шар уже предсказал главный сбор года…</div>
+    <button type="button" class="btn" onclick="openCard()">Коснись, чтобы вскрыть печать</button>
+  </div>
+</div>
+<div class="frame" id="s2" style="display:none">
+  <div class="sf bh">Новогодний Шабаш Ковена</div>
+  <div class="bl">Приглашаем тебя на вечер, где магия высоких продаж встречается с настоящим волшебством.</div>
+  <div class="det">🕯 <b>Когда:</b> 10 декабря, сбор в 18:00<br>🏰 <b>Где:</b> Бар «Молот ведьм», СПб<br><span style="color:#d6c7b2;font-size:.72rem">(ул. Разъезжая, 43 / м. Лиговский пр.)</span></div>
+  <div class="db" id="db">✦ До открытия портала: <span>11</span> дней ✦</div>
+  <div class="pr"><div class="pt">В программе тайного вечера:</div><ul>
+    <li>Магическая битва кланов за золото Ковена;</li>
+    <li>Торжественное посвящение в высшие титулы Ордена;</li>
+    <li>Портал в будущее: личное пророчество на 2027 год от Оракула Северного Ковена;</li>
+    <li>Эликсиры, тосты, фото и танцы!</li>
+  </ul></div>
+  <div class="dr">🖤 <b>Дресс-код: Dark Magic & Luxury</b> — чёрный, глубокий винный, изумрудный, бархат, кружево и золотые акценты, достойные Верховного Ковена.</div>
+  <div class="ms">Явка обязательна — без твоей магии круг не замкнётся! 🥂🔮</div>
+  <button type="button" class="btn" onclick="this.classList.add('ok');this.innerHTML='✦ Круг замкнулся! Ждём тебя 10 декабря ✦';chime()">Принять приглашение ✦</button>
+</div>
+</div></div>
 <script>
 var f=Date.UTC(2026,11,10,15,0,0)-Date.now(),b=document.getElementById('db');
 if(f<=0)b.innerHTML='✦ Портал открыт! Шабаш начался! ✦';
@@ -5,28 +82,8 @@ else{var d=Math.ceil(f/864e5),w=d%10==1&&d%100!=11?'день':d%10>=2&&d%10<=4&&
 function ios(){try{new Audio("data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA").play().catch(function(){})}catch(e){}}
 var sg="494:420,659:630,784:210,740:420,659:840,988:420,880:1150,740:1150,659:630,784:210,740:420,622:840,698:420,494:1350,0:300,494:420,659:630,784:210,740:420,659:840,988:420,1175:840,1109:420,1047:840,831:420,1047:630,988:210,932:420,466:840,784:420,659:1350,0:600".split(",");
 var ac,tm,pl=0,ix=0;
-function bell(fr){
-  if(!fr)return;
-  if(!ac)ac=new(window.AudioContext||window.webkitAudioContext)();
-  if(ac.state==='suspended')ac.resume();
-  var n=ac.currentTime;
-  new Array(1,2,3).forEach(function(h,i){
-    var o=ac.createOscillator(),g=ac.createGain();
-    o.type='sine';o.frequency.value=fr*h;
-    var v=i==0?.16:i==1?.04:.015,dc=i==0?1.8:.45;
-    g.gain.setValueAtTime(.0001,n);
-    g.gain.linearRampToValueAtTime(v,n+.015);
-    g.gain.exponentialRampToValueAtTime(.0001,n+dc);
-    o.connect(g);g.connect(ac.destination);o.start(n);o.stop(n+dc+.05);
-  });
-}
-function nx(){
-  if(!pl)return;
-  var p=sg.at(ix%sg.length).split(":");
-  bell(+p.at(0));
-  ix++;
-  tm=setTimeout(nx,+p.at(1));
-}
+function bell(fr){if(!fr)return;if(!ac)ac=new(window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();var n=ac.currentTime;new Array(1,2,3).forEach(function(h,i){var o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.value=fr*h;var v=i==0?.16:i==1?.04:.015,dc=i==0?1.8:.45;g.gain.setValueAtTime(.0001,n);g.gain.linearRampToValueAtTime(v,n+.015);g.gain.exponentialRampToValueAtTime(.0001,n+dc);o.connect(g);g.connect(ac.destination);o.start(n);o.stop(n+dc+.05)})}
+function nx(){if(!pl)return;var p=sg.at(ix%sg.length).split(":");bell(+p.at(0));ix++;tm=setTimeout(nx,+p.at(1))}
 function startMus(){if(pl)return;ios();pl=1;var sb=document.getElementById('sb');sb.style.display='block';sb.innerHTML='♪';sb.style.opacity='1';nx()}
 function togSnd(){var sb=document.getElementById('sb');if(pl){pl=0;clearTimeout(tm);sb.innerHTML='✕';sb.style.opacity='.6'}else startMus()}
 function chime(){ios();bell(659);setTimeout(function(){bell(784)},120);setTimeout(function(){bell(988)},240);setTimeout(function(){bell(1319)},360)}
